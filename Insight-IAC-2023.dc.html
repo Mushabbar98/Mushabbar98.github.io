@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>IAC 2023 Baku: Notes from the 74th International Astronautical Congress — Mushabbar Husnain Noor</title>
+<meta name="description" content="An aerodynamics engineer from Pakistan at IAC 2023 in Baku, Azerbaijan: methane engines, a 1:15 China Space Station model, lunar landers, and what it meant for my CFD and thermal work.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+<script src="assets/case.js"></script>
+
+</head>
+<body>
+
+
+  <header class="nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="nav-brand"><span class="dot"></span>Mushabbar.Noor</a>
+      <nav class="nav-links">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html" class="active">Insights</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="Contact.dc.html" class="nav-cta">Start a project</a>
+        <button class="nav-toggle">Menu</button>
+      </div>
+    </div>
+  </header>
+  
+<div class="wrap breadcrumb"><a href="Home.dc.html">Home</a> / <a href="Insights.dc.html">Insights</a> / IAC 2023 Baku</div>
+<section class="sheet">
+  <div class="wrap pagehead">
+    <div class="kicker">Conference notes · Space · 6 min read</div>
+    <h1>IAC 2023 in Baku: Notes from the 74th International Astronautical Congress</h1>
+    <p class="lede" style="max-width:62ch;margin-top:16px;">In October 2023 I travelled from Pakistan to Baku, Azerbaijan, for the world's largest annual gathering of the space community. Here is what I saw on the exhibition floor, what stuck with me from the sessions, and what it changed in how I think about my own CFD and thermal work.</p>
+  </div>
+</section>
+<section class="sheet">
+  <div class="wrap section" style="padding-top:0;">
+    <figure class="iac-hero" style="margin:0 0 48px;">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-gnf-panel.webp" alt="IAF Global Networking Forum panel on stage in a curved wooden auditorium at IAC 2023 Baku"></div>
+      <figcaption>IAF Global Networking Forum — "Space, Spectrum, and Sustainability: Pillars for Connecting People on Earth", 3 October 2023.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>The International Astronautical Congress (IAC) is organised every year by the International Astronautical Federation (IAF). The 74th edition ran from 2 to 6 October 2023 at the Baku Convention Center, hosted by Azercosmos, Azerbaijan's space agency. Agencies, launch companies, universities and start-ups from across the world share one building for a week: technical sessions in the morning, plenaries and panels in the afternoon, and an exhibition hall full of hardware in between.</p>
+      <p>I went as a delegate, with one goal: to see how the problems I work on every day (aerodynamics, aerothermal loads, structures under flow) look at the scale of launch vehicles and spacecraft.</p>
+      <div class="iac-pair">
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-entrance.webp" alt="Delegates walking under the Welcome to IAC 2023 arch outside the Baku Convention Center" loading="lazy"></div>
+        <figcaption>Day one, 08:41 — the entrance to the Baku Convention Center.</figcaption>
+      </figure>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-nasa.webp" alt="Mushabbar Husnain Noor at the NASA stand at IAC 2023 Baku" loading="lazy"></div>
+        <figcaption>At the NASA stand in the exhibition hall.</figcaption>
+      </figure>
+      </div>
+      <h2>The exhibition floor: hardware you can walk around</h2>
+      <p>Reading a paper about an engine and standing next to a full-size one are different experiences. The most striking piece for me was LandSpace's <strong>TQ-12 liquid-oxygen/methane engine</strong>, shown as a 1:1 model. Methalox is where much of the launch industry is heading, because methane burns cleaner than kerosene and suits reusable engines. A few months earlier, LandSpace's Zhuque-2 had become the first methane-fuelled rocket to reach orbit.</p>
+      <p>Up close you see what a CFD model normally hides: the turbopump and its exhaust duct, the manifolds feeding the injector, the regeneratively cooled throat and the large nozzle extension. Every pipe bend and flange in that picture is a pressure drop, a thermal gradient and a vibration mode that someone had to analyse. It is a good reminder that clean contour plots come from very messy geometry.</p>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-tq12-engine.webp" alt="Full-size model of the LandSpace TQ-12 liquid oxygen methane rocket engine" loading="lazy"></div>
+        <figcaption>LandSpace TQ-12 LOX/methane engine model (1:1). Turbopump exhaust on the left, regeneratively cooled chamber and nozzle extension on the right.</figcaption>
+      </figure>
+      <p>China Aerospace Science and Technology Corporation (CASC) showed a <strong>1:15 model of the China Space Station</strong> with its long solar-array trusses, next to a Long March 5B and a 1:10 crewed lunar lander. Japan's <strong>ispace</strong> displayed its Series 1 and Series 2 lunar landers (2.5 m and 3.3 m tall), only months after its first landing attempt on the Moon.</p>
+      <div class="iac-pair">
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-css-model.webp" alt="China Space Station 1:15 scale model with Long March 5B rocket and lunar lander models at the CASC stand" loading="lazy"></div>
+        <figcaption>CASC stand: China Space Station model (1:15), Long March 5B and a crewed lunar lander (1:10).</figcaption>
+      </figure>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-ispace.webp" alt="ispace stand showing Series 1 and Series 2 lunar lander graphics" loading="lazy"></div>
+        <figcaption>ispace stand: Series 1 (2.5 m) and Series 2 (3.3 m) lunar landers.</figcaption>
+      </figure>
+      </div>
+      <h2>The sessions: space is now an engineering and policy problem</h2>
+      <p>The Global Networking Forum sessions were the other highlight. The panel I've pictured above, on space, spectrum and sustainability, brought together speakers from industry, ESA, UNOOSA and the ITU on how to keep orbit usable as satellite constellations grow. Space debris, spectrum sharing and collision avoidance came up again and again. Twenty years ago these would have been niche topics; now they shape how missions are designed.</p>
+      <p>Looking at the sponsor wall says the same thing in another way: national agencies sit beside SpaceX, Airbus, Northrop Grumman, Lockheed Martin, Amazon's Project Kuiper and a long list of start-ups. The industry is far more commercial, and far more international, than the one most of us studied in university.</p>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-sponsors.webp" alt="IAC 2023 sponsors and partners screen above the main staircase in the Baku Convention Center" loading="lazy"></div>
+        <figcaption>The sponsor and partner wall above the main staircase.</figcaption>
+      </figure>
+      <h2>What I took back to my own work</h2>
+      <ul>
+        <li><strong>Thermal and flow problems don't stay separate.</strong> Regeneratively cooled nozzles, re-entry heating and avionics bays on launchers are all conjugate heat-transfer problems, the same class of problem as my AeroFlux avionics studies, just with harsher boundary conditions.</li>
+        <li><strong>Validation is what people trust.</strong> In conversation, engineers asked about test correlation before they asked about mesh size or solver. A simulation earns its place when it agrees with a test.</li>
+        <li><strong>Reduced-order models are the bridge to design.</strong> Several teams talked about surrogate and response-surface models to explore large design spaces quickly, which is the approach I use for flight-envelope thermal qualification.</li>
+        <li><strong>There is room for Pakistan in this industry.</strong> Seeing smaller countries and young companies exhibit next to the giants was encouraging. Good engineering travels.</li>
+      </ul>
+      <h2>Baku itself</h2>
+      <p>The city was a fitting host. Zaha Hadid's Heydar Aliyev Center, a short walk from the venue, looks like a single continuous surface folded into a building. As someone who spends most days meshing curved surfaces, I found myself mentally counting the panels and wondering how the cladding grid was laid out.</p>
+      <div class="iac-pair">
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-heydar-aliyev.webp" alt="Heydar Aliyev Center in Baku with its flowing white curved facade" loading="lazy"></div>
+        <figcaption>The Heydar Aliyev Center, Baku.</figcaption>
+      </figure>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-baku-skyline.webp" alt="Baku city skyline seen from the Heydar Aliyev Center park" loading="lazy"></div>
+        <figcaption>Baku skyline from the Heydar Aliyev Center park.</figcaption>
+      </figure>
+      </div>
+      <p>IAC 2023 confirmed something I already suspected: the skills that make a good aerodynamics or thermal engineer on a UAV programme transfer directly to space. I came back with a longer reading list, a few new contacts and a clearer picture of where I want my work to go.</p>
+    </div>
+    <div class="btn-row" style="margin-top:40px;">
+      <a href="Project-AeroFlux-III.dc.html" class="btn primary">See my aerothermal case study</a>
+      <a href="Contact.dc.html" class="btn">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Mushabbar.Noor</div>
+          <p style="max-width:34ch;">Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+            <a href="Gallery.dc.html">Gallery</a>
+            <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
