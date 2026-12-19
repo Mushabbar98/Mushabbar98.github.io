@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Blended-Wing-Body UAV: CFD Angle-of-Attack Sweep — Mushabbar Husnain Noor</title>
+<meta name="description" content="Ansys Fluent angle-of-attack sweep of a 1.6 m blended-wing-body UAV at 50 m/s: lift curve, drag polar, L/D, pitch stability and trim, by aerodynamics engineer Mushabbar Husnain Noor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mhn.css">
+<script src="assets/case.js"></script>
+<script src="assets/charts.js"></script>
+
+</head>
+<body>
+
+
+  <header class="mx-nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="mx-nav__brand">Mushabbar.Noor</a>
+      <nav class="mx-nav__links" aria-label="Main">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html" aria-current="page">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html">Insights</a>
+      </nav>
+      <div class="mx-nav__right">
+        <a href="Contact.dc.html" class="mx-btn mx-btn--primary mx-btn--sm">Start a project</a>
+        <button class="mx-btn mx-btn--sm mx-nav__toggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+<main>
+<script type="application/json" id="bwb-data">[{"a": -4, "CL": -0.17493, "CD": 0.013799, "LD": -12.676962, "Cm": -0.011235, "CY": -2e-06, "Cn": -3e-06, "L": -139.309504, "Dr": 10.989187}, {"a": -2, "CL": -0.046345, "CD": 0.01108, "LD": -4.182773, "Cm": -0.025254, "CY": 1e-05, "Cn": -0.0, "L": -36.907511, "Dr": 8.823694}, {"a": 0, "CL": 0.082184, "CD": 0.011072, "LD": 7.422861, "Cm": -0.039189, "CY": 1.4e-05, "Cn": 2e-06, "L": 65.448837, "Dr": 8.817198}, {"a": 1, "CL": 0.146313, "CD": 0.012022, "LD": 12.170178, "Cm": -0.046168, "CY": 1.6e-05, "Cn": 2e-06, "L": 116.519604, "Dr": 9.574191}, {"a": 2, "CL": 0.210327, "CD": 0.01359, "LD": 15.47694, "Cm": -0.053181, "CY": 1.7e-05, "Cn": 1e-06, "L": 167.498857, "Dr": 10.822479}, {"a": 3, "CL": 0.274146, "CD": 0.015763, "LD": 17.391889, "Cm": -0.060223, "CY": 1.9e-05, "Cn": 0.0, "L": 218.322723, "Dr": 12.553135}, {"a": 6, "CL": 0.463764, "CD": 0.025867, "LD": 17.928985, "Cm": -0.081452, "CY": 2.3e-05, "Cn": -6e-06, "L": 369.328754, "Dr": 20.599534}, {"a": 8, "CL": 0.587277, "CD": 0.035524, "LD": 16.531893, "Cm": -0.095202, "CY": 1.6e-05, "Cn": -1.3e-05, "L": 467.691599, "Dr": 28.290263}, {"a": 10, "CL": 0.706565, "CD": 0.047458, "LD": 14.888131, "Cm": -0.107886, "CY": 1.1e-05, "Cn": -2.2e-05, "L": 562.688699, "Dr": 37.794449}, {"a": 14, "CL": 0.919818, "CD": 0.083328, "LD": 11.038562, "Cm": -0.125495, "CY": 0.00021, "Cn": 0.00015, "L": 732.51811, "Dr": 66.359923}, {"a": 15, "CL": 0.932826, "CD": 0.102499, "LD": 9.100847, "Cm": -0.109124, "CY": 0.001049, "Cn": 0.000953, "L": 742.876604, "Dr": 81.627193}]</script>
+<div class="wrap">
+  <div class="mx-crumb"><a href="Home.dc.html">Home</a> / <a href="Projects.dc.html">Projects</a> / BWB UAV aerodynamics</div>
+  <section class="mx-case-hero">
+    <div>
+      <div class="mx-kicker">Independent project · UAV aerodynamics · CFD</div>
+      <h1>Blended-Wing-Body UAV: Angle-of-Attack Sweep</h1>
+    </div>
+    <div>
+      <p class="mx-lede">A full aerodynamic characterisation of a 1.6 m tailless blended-wing-body UAV in Ansys Fluent: eleven angles of attack from −4° to 15°, reduced to lift, drag, efficiency and pitch-stability numbers a designer can act on.</p>
+      <div class="mx-tags"><span class="mx-tag">CFD</span><span class="mx-tag">UAV</span><span class="mx-tag">Stability</span><span class="mx-tag">Aircraft design</span></div>
+    </div>
+  </section>
+  <div class="mx-hero-fig">
+    <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="Pathlines coloured by velocity magnitude flowing over a blended-wing-body UAV, perspective view" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 01</b><span>Pathlines over the upper surface, coloured by velocity magnitude (0–55 m/s).</span></figcaption>
+        </figure>
+  </div>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Configuration</div><div class="mx-spec__v">Blended wing body, tailless</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Span · area · MAC</div><div class="mx-spec__v">1.60 m · 0.520 m² · 384 mm</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Flow</div><div class="mx-spec__v">50 m/s · Re 1.31 × 10⁶ · M 0.15</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Ansys Fluent · Workbench DPs · Python</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>17.9</em></div><div class="mx-metric__l">maximum L/D, at α = 6°</div></div><div class="mx-metric"><div class="mx-metric__v">3.63 /rad</div><div class="mx-metric__l">lift-curve slope CLα (0.0634 /°)</div></div><div class="mx-metric"><div class="mx-metric__v">0.0106</div><div class="mx-metric__l">zero-lift drag CD0 · Oswald e = 0.90</div></div><div class="mx-metric"><div class="mx-metric__v">11% MAC</div><div class="mx-metric__l">static margin with CG at 25% MAC</div></div></div>
+
+  <section class="mx-section" aria-labelledby="s1">
+    <div class="mx-eyebrow"><span class="mx-idx">01</span>Objective</div>
+    <div class="mx-text"><h2 id="s1">Why sweep the whole envelope</h2><div><p>A blended wing body has no tail to fix its problems. The same wing has to carry the lift, set the drag and provide pitch stability, so the useful question is not "what is the lift at one angle?" but "how do lift, drag and pitching moment change together across the flight envelope?"</p><p>The goal was to extract every first-order design number from one consistent CFD sweep: lift-curve slope, zero-lift angle, drag polar, best L/D, endurance and range points, neutral point and static margin, and whether the airframe can trim.</p></div></div>
+    
+  </section>
+  <section class="mx-section" aria-labelledby="s2">
+    <div class="mx-eyebrow"><span class="mx-idx">02</span>Setup</div>
+    <div class="mx-text"><h2 id="s2">Geometry, conditions and reduction</h2><div><p>The outer mould line comes from a parametric Python geometry generator, so span, planform and reference values are exact: span b = 1.60 m, planform area S = 0.520 m², mean aerodynamic chord 383.5 mm (aspect ratio 4.92). The CFD model was solved in Ansys Fluent at 50 m/s (Re = 1.31 × 10⁶ on the MAC, Mach 0.15), with the angle of attack driven as a Workbench design-point parameter.</p><p>Eleven design points span α = −4° to 15°. Forces and moments were exported per design point and reduced in a workbook to body- and wind-axis coefficients, with moments transferred from the nose to a quarter-MAC reference (401.9 mm from the nose) for the stability analysis.</p></div></div>
+    <div class="mx-figs mx-figs--2-auto">
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/bwb/bwb-pathlines-top.webp" alt="Top view of pathlines coloured by velocity magnitude over the blended-wing-body UAV with legend from 0 to 55 m/s" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 02</b><span>Plan view: pathlines and velocity legend (0–55 m/s). The swept leading edge and blended centre body are clear.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame mx-figure__frame--plate" tabindex="0" role="button" aria-label="Enlarge figure 03"><img src="assets/img/bwb/bwb-pressure.webp" alt="Static pressure contour on the blended-wing-body surface, range −3048 to 1223 Pa" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 03</b><span>Static pressure on the airframe surface (−3,048 to 1,223 Pa).</span></figcaption>
+        </figure>
+      </div>
+  </section>
+  <section class="mx-section" aria-labelledby="s3">
+    <div class="mx-eyebrow"><span class="mx-idx">03</span>Flow field</div>
+    <div class="mx-text"><h2 id="s3">What the flow is doing</h2><div><p>Pathlines show the flow accelerating around the nose and swept leading edge, then slowing over the aft centre body before it leaves the trailing edge. The low-angle view makes the slow, thickened flow over the aft centre body and inboard trailing edge easy to see: that region is where a BWB spends much of its pressure drag.</p><p>The surface pressure plot shows the stagnation line running along the nose and swept leading edges, and two suction pockets over the inboard wing on either side of the centre body. The field is symmetric, as it should be at zero sideslip.</p></div></div>
+    <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 04"><img src="assets/img/bwb/bwb-pathlines-side.webp" alt="Low-angle perspective of pathlines over the blended-wing-body UAV showing a growing low-velocity region on the aft centre body" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 04</b><span>Low-angle view: low-velocity flow (blue) spreading over the aft centre body and inboard trailing edge.</span></figcaption>
+        </figure>
+  </section>
+  <section class="mx-section" aria-labelledby="s4">
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>Coefficients</div>
+    <div class="mx-text"><h2 id="s4">Lift, drag and efficiency</h2><div><p>The lift curve is linear between −2° and 8° with C<sub>Lα</sub> = 3.63 /rad, sensibly below the 2π of a 2D section, as expected for an aspect ratio of 4.9. The highest lift in the sweep is C<sub>L</sub> = 0.93 at 15°, and it is still rising, so the true C<sub>L,max</sub> has not been reached.</p><p>Drag follows a parabolic polar with CD<sub>0</sub> = 0.0106 and Oswald efficiency e = 0.90. Maximum L/D of 17.9 occurs at 6°, within 1.5% of the polar's theoretical maximum. Hover over any chart to read exact values.</p></div></div>
+    <div class="mx-chart-grid">
+        <figure class="mx-chart" data-chart='{"x": "a", "y": "CL", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "CL", "xDigits": 0, "yDigits": 1, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[-4, -0.17118839337784414], [15, 1.0332405568033864]], "label": ""}, "mark": {"x": 15, "text": "0.93 at 15\u00b0", "dy": 18, "anchor": "end", "dx": -8}}' data-source="bwb-data" aria-label="Lift coefficient vs angle of attack">
+          <figcaption class="mx-chart__title">Lift coefficient vs angle of attack</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Dashed: linear fit over −2° to 8° (C<sub>Lα</sub> = 0.0634 /°). Lift stays linear to about 10° and then begins to bend over. C<sub>L</sub> is still rising at 15°, so stall lies beyond the sweep. Zero-lift angle α<sub>0</sub> = −1.3°.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "CD", "y": "CL", "xLabel": "Drag coefficient CD", "yLabel": "CL", "xDigits": 2, "yDigits": 1, "nearest": "xy", "pathByX": false, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[0.01343, -0.2], [0.01217, -0.15], [0.01127, -0.1], [0.01073, -0.05], [0.01055, 0.0], [0.01073, 0.05], [0.01127, 0.1], [0.01217, 0.15], [0.01343, 0.2], [0.01505, 0.25], [0.01703, 0.3], [0.01936, 0.35], [0.02206, 0.4], [0.02512, 0.45], [0.02854, 0.5], [0.03231, 0.55], [0.03645, 0.6], [0.04095, 0.65], [0.0458, 0.7], [0.05102, 0.75], [0.05659, 0.8], [0.06253, 0.85], [0.06882, 0.9], [0.07548, 0.95]], "label": ""}}' data-source="bwb-data" aria-label="Drag polar">
+          <figcaption class="mx-chart__title">Drag polar</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Dashed: parabolic fit C<sub>D</sub> = 0.0106 + 0.0719·C<sub>L</sub>². It fits the data closely up to C<sub>L</sub> ≈ 0.7 (CD<sub>0</sub> = 0.0106, Oswald e = 0.90); at 14–15° the drag rises faster than the parabola, the first sign of separation.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "a", "y": "LD", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "L/D", "xDigits": 0, "yDigits": 0, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "mark": {"x": 6, "text": "Max 17.9 at 6\u00b0"}}' data-source="bwb-data" aria-label="Lift-to-drag ratio vs angle of attack">
+          <figcaption class="mx-chart__title">Lift-to-drag ratio vs angle of attack</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Best L/D = 17.9 at 6° (C<sub>L</sub> = 0.46), close to the polar's theoretical 18.1. Best endurance (C<sub>L</sub><sup>1.5</sup>/C<sub>D</sub>) is at 8°, best range (C<sub>L</sub><sup>0.5</sup>/C<sub>D</sub>) at 2°.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "a", "y": "Cm", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "Cm (about 25% MAC)", "xDigits": 0, "yDigits": 2, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]]}' data-source="bwb-data" aria-label="Pitching moment vs angle of attack">
+          <figcaption class="mx-chart__title">Pitching moment vs angle of attack</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">C<sub>mα</sub> = -0.0070 /° about the quarter-MAC reference: negative, so the airframe is statically stable. But C<sub>m</sub> is already negative at zero lift, so it cannot trim at positive lift without reflex or elevon input.</p>
+        </figure>
+      </div>
+  </section>
+  <section class="mx-section" aria-labelledby="s5">
+    <div class="mx-eyebrow"><span class="mx-idx">05</span>Stability</div>
+    <div class="mx-text"><h2 id="s5">Stable, but not trimmed</h2><div><p>With the moment reference at 25% MAC, C<sub>mα</sub> = -0.0070 /° (dC<sub>m</sub>/dC<sub>L</sub> = −0.111). The neutral point sits at 36.1% MAC (444 mm from the nose), giving a static margin of 11% MAC: comfortably stable.</p><p>The catch is trim. C<sub>m0</sub> = -0.030 is negative, and a tailless aircraft needs a positive C<sub>m0</sub> to balance at positive lift. At this CG the airframe would only trim at C<sub>L</sub> = −0.27. Moving the CG aft to trim at best L/D would need it at 469 mm, which is behind the neutral point (static margin -6.5% MAC): unstable.</p><p>So the baseline planform is stable but needs pitching-moment correction before it can fly at its best L/D: a reflexed centre-body or outboard airfoil, wing twist (washout), or a small trailing-edge elevon up-deflection.</p><p>Laterally the aircraft behaves: side-force and yawing-moment coefficients stay below 10⁻³ throughout. The small jump at 14–15° (C<sub>Y</sub> ≈ 0.001) is consistent with slightly asymmetric separation starting near the top of the sweep.</p></div></div>
+    
+  </section>
+  <section class="mx-section" aria-labelledby="s6">
+    <div class="mx-eyebrow"><span class="mx-idx">06</span>Data</div>
+    <div class="mx-text"><h2 id="s6">Results table</h2><div><p>Coefficients use S = 0.520 m², c = 383.5 mm and q = 1,531 Pa. C<sub>m</sub> is about the quarter-MAC point. Lift and drag in newtons are for the full aircraft at 50 m/s.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table">
+      <thead><tr><th>AoA α (°)</th><th>C<sub>L</sub></th><th>C<sub>D</sub></th><th>L/D</th><th>C<sub>m</sub></th><th>Lift (N)</th><th>Drag (N)</th></tr></thead>
+      <tbody><tr><td>-4</td><td>-0.1749</td><td>0.01380</td><td>-12.68</td><td>-0.0112</td><td>-139.3</td><td>10.99</td></tr>
+<tr><td>-2</td><td>-0.0463</td><td>0.01108</td><td>-4.18</td><td>-0.0253</td><td>-36.9</td><td>8.82</td></tr>
+<tr><td>0</td><td>0.0822</td><td>0.01107</td><td>7.42</td><td>-0.0392</td><td>65.4</td><td>8.82</td></tr>
+<tr><td>1</td><td>0.1463</td><td>0.01202</td><td>12.17</td><td>-0.0462</td><td>116.5</td><td>9.57</td></tr>
+<tr><td>2</td><td>0.2103</td><td>0.01359</td><td>15.48</td><td>-0.0532</td><td>167.5</td><td>10.82</td></tr>
+<tr><td>3</td><td>0.2741</td><td>0.01576</td><td>17.39</td><td>-0.0602</td><td>218.3</td><td>12.55</td></tr>
+<tr><td>6</td><td>0.4638</td><td>0.02587</td><td>17.93</td><td>-0.0815</td><td>369.3</td><td>20.60</td></tr>
+<tr><td>8</td><td>0.5873</td><td>0.03552</td><td>16.53</td><td>-0.0952</td><td>467.7</td><td>28.29</td></tr>
+<tr><td>10</td><td>0.7066</td><td>0.04746</td><td>14.89</td><td>-0.1079</td><td>562.7</td><td>37.79</td></tr>
+<tr><td>14</td><td>0.9198</td><td>0.08333</td><td>11.04</td><td>-0.1255</td><td>732.5</td><td>66.36</td></tr>
+<tr><td>15</td><td>0.9328</td><td>0.10250</td><td>9.10</td><td>-0.1091</td><td>742.9</td><td>81.63</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="mx-section" aria-labelledby="s7">
+    <div class="mx-eyebrow"><span class="mx-idx">07</span>Next steps</div>
+    <div class="mx-text"><h2 id="s7">What I would do next</h2><div><p>Close the trim gap with a reflexed airfoil and elevon-deflection sweep, then re-run the stability reduction; extend the sweep past 15° to find C<sub>L,max</sub> and the stall behaviour; run a mesh-independence check on the coefficients; and cross-check the linear range against a vortex-lattice model (XFLR5 / AVL) for a fast design loop.</p></div></div>
+    
+  </section>
+  <section class="mx-outcome" aria-label="Outcome">
+    <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
+    <div><p>A complete aerodynamic database for a tailless BWB UAV from one CFD sweep: L/D 17.9, CD<sub>0</sub> 0.0106, e 0.90, and a 11% static margin, plus a clear design finding: the baseline is stable but needs reflex or elevon trim to fly at its best L/D.</p><span class="mx-fine">Ansys Fluent · 11 design points · α −4° to 15° · V = 50 m/s</span></div>
+  </section>
+
+  <a class="mx-next" href="Project-AeroFlux-III.dc.html">
+    <div class="mx-next__body">
+      <div><div class="mx-kicker" style="margin:0;">Next case study · AEROFLUX III</div><div class="mx-next__title">Avionics Thermal Qualification in a Controlled Bay</div></div>
+      <span class="mx-btn mx-btn--primary" style="align-self:flex-start;">View project <span class="mx-arrow">→</span></span>
+    </div>
+    <div class="mx-next__media mx-next__media--plate"><img src="assets/img/case/af3-contour-50kft.webp" alt="" loading="lazy"></div>
+  </a>
+</div>
+</main>
+  <footer class="mx-footer">
+    <div class="wrap">
+      <div class="mx-footer__grid">
+        <div>
+          <div class="mx-footer__brand">Mushabbar.Noor</div>
+          <p>Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+          <a href="Gallery.dc.html">Gallery</a>
+          <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+        </div>
+      </div>
+      <div class="mx-footer__bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
