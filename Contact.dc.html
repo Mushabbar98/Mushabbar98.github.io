@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mushabbar Husnain Noor</title>
+<title>Contact | Mushabbar Husnain Noor, Aerodynamics Engineer</title>
+<meta name="description" content="Contact Mushabbar Husnain Noor about research collaboration, engineering roles or CFD, FSI and thermal analysis projects.">
 
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -14,6 +15,16 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js"></script>
 
+<link rel="canonical" href="https://mushabbar98.github.io/Contact.dc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Contact | Mushabbar Husnain Noor, Aerodynamics Engineer">
+<meta property="og:description" content="Contact Mushabbar Husnain Noor about research collaboration, engineering roles or CFD, FSI and thermal analysis projects.">
+<meta property="og:url" content="https://mushabbar98.github.io/Contact.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -49,7 +60,7 @@
 <section class="sheet">
   <div class="wrap section" style="padding-top:0;display:grid;grid-template-columns:1fr 1fr;gap:56px;">
     <div>
-      <form class="inquiry" id="inquiry-form" action="https://formspree.io/f/YOUR_FORM_ID" method="post">
+      <form class="inquiry" id="inquiry-form">
         <div class="row2">
           <div>
             <label for="name">Name</label>
@@ -74,24 +85,8 @@
           <textarea id="message" name="message" placeholder="What are you working on, and what would be useful from me?" required></textarea>
         </div>
         <button type="submit" class="btn primary" style="justify-self:start;">Send message</button>
-        <p id="form-status" style="display:none;margin-top:4px;"></p>
+        <p style="margin-top:4px;font-size:14px;">This opens your email app with the message filled in. If nothing opens, use the email address on this page.</p>
       </form>
-      <script>
-        document.getElementById('inquiry-form').addEventListener('submit', async function(e){
-          e.preventDefault();
-          const form = e.target, status = document.getElementById('form-status');
-          const data = new FormData(form);
-          try {
-            const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-            status.style.display = 'block';
-            if (res.ok) { status.textContent = "Thanks, your message is on its way. I'll reply within a day or two."; form.reset(); }
-            else { status.textContent = 'Something went wrong. Please email mushabbarhn@gmail.com directly.'; }
-          } catch (err) {
-            status.style.display = 'block';
-            status.textContent = 'Something went wrong. Please email mushabbarhn@gmail.com directly.';
-          }
-        });
-      </script>
     </div>
 
     <div>
@@ -104,8 +99,7 @@
       <div style="margin-top:28px;">
         <p style="margin-bottom:14px;">Prefer another channel?</p>
         <div class="btn-row">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
-          <a href="https://www.upwork.com/" target="_blank" rel="noopener" class="btn">Upwork</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
           <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf" class="btn">Download CV</a>
         </div>
       </div>
@@ -136,8 +130,7 @@
         <div>
           <h5>Connect</h5>
           <a href="mailto:mushabbarhn@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <div class="footer-bottom">

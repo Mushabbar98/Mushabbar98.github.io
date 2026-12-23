@@ -16,6 +16,17 @@
 <script src="assets/case.js"></script>
 <script src="assets/charts.js"></script>
 
+<link rel="canonical" href="https://mushabbar98.github.io/Project-BWB-UAV.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Blended-Wing-Body UAV: CFD Angle-of-Attack Sweep — Mushabbar Husnain Noor">
+<meta property="og:description" content="Ansys Fluent angle-of-attack sweep of a 1.6 m blended-wing-body UAV at 50 m/s: lift curve, drag polar, L/D, pitch stability and trim, by aerodynamics engineer Mushabbar Husnain Noor.">
+<meta property="og:url" content="https://mushabbar98.github.io/Project-BWB-UAV.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Blended-Wing-Body UAV: CFD Angle-of-Attack Sweep", "description": "Ansys Fluent angle-of-attack sweep of a 1.6 m blended-wing-body UAV at 50 m/s: lift curve, drag polar, L/D, pitch stability and trim, by aerodynamics engineer Mushabbar Husnain Noor.", "url": "https://mushabbar98.github.io/Project-BWB-UAV.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/bwb/bwb-pathlines-iso.webp"}]}</script>
 </head>
 <body>
 
@@ -68,7 +79,7 @@
   </section>
   <section class="mx-section" aria-labelledby="s2">
     <div class="mx-eyebrow"><span class="mx-idx">02</span>Setup</div>
-    <div class="mx-text"><h2 id="s2">Geometry, conditions and reduction</h2><div><p>The outer mould line comes from a parametric Python geometry generator, so span, planform and reference values are exact: span b = 1.60 m, planform area S = 0.520 m², mean aerodynamic chord 383.5 mm (aspect ratio 4.92). The CFD model was solved in Ansys Fluent at 50 m/s (Re = 1.31 × 10⁶ on the MAC, Mach 0.15), with the angle of attack driven as a Workbench design-point parameter.</p><p>Eleven design points span α = −4° to 15°. Forces and moments were exported per design point and reduced in a workbook to body- and wind-axis coefficients, with moments transferred from the nose to a quarter-MAC reference (401.9 mm from the nose) for the stability analysis.</p></div></div>
+    <div class="mx-text"><h2 id="s2">Geometry, conditions and reduction</h2><div><p>The outer mould line comes from a parametric Python geometry generator, so span, planform and reference values are exact: span b = 1.60 m, planform area S = 0.520 m², mean aerodynamic chord 383.5 mm (aspect ratio 4.92). The CFD model was solved in Ansys Fluent at 50 m/s (Re = 1.31 × 10⁶ on the MAC, Mach 0.15), with the angle of attack driven as a Workbench design-point parameter.</p><p>Eleven design points span α = −4° to 15°. Forces and moments were exported per design point and reduced in a workbook to body- and wind-axis coefficients, with moments transferred from the nose to a quarter-MAC reference (401.9 mm from the nose) for the stability analysis.</p><p>Two reduction inputs are assumptions rather than exported values: air density of 1.225 kg/m³, and a moment origin at the nose (0, 0, 0). The coefficients and the stability results depend on them.</p></div></div>
     <div class="mx-figs mx-figs--2-auto">
         <figure class="mx-figure">
           <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/bwb/bwb-pathlines-top.webp" alt="Top view of pathlines coloured by velocity magnitude over the blended-wing-body UAV with legend from 0 to 55 m/s" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
@@ -82,7 +93,7 @@
   </section>
   <section class="mx-section" aria-labelledby="s3">
     <div class="mx-eyebrow"><span class="mx-idx">03</span>Flow field</div>
-    <div class="mx-text"><h2 id="s3">What the flow is doing</h2><div><p>Pathlines show the flow accelerating around the nose and swept leading edge, then slowing over the aft centre body before it leaves the trailing edge. The low-angle view makes the slow, thickened flow over the aft centre body and inboard trailing edge easy to see: that region is where a BWB spends much of its pressure drag.</p><p>The surface pressure plot shows the stagnation line running along the nose and swept leading edges, and two suction pockets over the inboard wing on either side of the centre body. The field is symmetric, as it should be at zero sideslip.</p></div></div>
+    <div class="mx-text"><h2 id="s3">What the flow is doing</h2><div><p>Pathlines show the flow accelerating around the nose and swept leading edge, then slowing over the aft centre body before it leaves the trailing edge. The low-angle view makes the slow, thickened flow over the aft centre body and inboard trailing edge easy to see.</p><p>The surface pressure plot shows the stagnation line running along the nose and swept leading edges, and two suction pockets over the inboard wing on either side of the centre body. The field is symmetric, as it should be at zero sideslip.</p></div></div>
     <figure class="mx-figure">
           <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 04"><img src="assets/img/bwb/bwb-pathlines-side.webp" alt="Low-angle perspective of pathlines over the blended-wing-body UAV showing a growing low-velocity region on the aft centre body" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
           <figcaption><b>FIG. 04</b><span>Low-angle view: low-velocity flow (blue) spreading over the aft centre body and inboard trailing edge.</span></figcaption>
@@ -116,7 +127,7 @@
   </section>
   <section class="mx-section" aria-labelledby="s5">
     <div class="mx-eyebrow"><span class="mx-idx">05</span>Stability</div>
-    <div class="mx-text"><h2 id="s5">Stable, but not trimmed</h2><div><p>With the moment reference at 25% MAC, C<sub>mα</sub> = -0.0070 /° (dC<sub>m</sub>/dC<sub>L</sub> = −0.111). The neutral point sits at 36.1% MAC (444 mm from the nose), giving a static margin of 11% MAC: comfortably stable.</p><p>The catch is trim. C<sub>m0</sub> = -0.030 is negative, and a tailless aircraft needs a positive C<sub>m0</sub> to balance at positive lift. At this CG the airframe would only trim at C<sub>L</sub> = −0.27. Moving the CG aft to trim at best L/D would need it at 469 mm, which is behind the neutral point (static margin -6.5% MAC): unstable.</p><p>So the baseline planform is stable but needs pitching-moment correction before it can fly at its best L/D: a reflexed centre-body or outboard airfoil, wing twist (washout), or a small trailing-edge elevon up-deflection.</p><p>Laterally the aircraft behaves: side-force and yawing-moment coefficients stay below 10⁻³ throughout. The small jump at 14–15° (C<sub>Y</sub> ≈ 0.001) is consistent with slightly asymmetric separation starting near the top of the sweep.</p></div></div>
+    <div class="mx-text"><h2 id="s5">Stable, but not trimmed</h2><div><p>With the moment reference at 25% MAC, C<sub>mα</sub> = -0.0070 /° (dC<sub>m</sub>/dC<sub>L</sub> = −0.111). The neutral point sits at 36.1% MAC (444 mm from the nose), giving a static margin of 11% MAC: comfortably stable.</p><p>The catch is trim. C<sub>m0</sub> = -0.030 is negative, and a tailless aircraft needs a positive C<sub>m0</sub> to balance at positive lift. At this CG the airframe would only trim at C<sub>L</sub> = −0.27. Moving the CG aft to trim at best L/D would need it at 469 mm, which is behind the neutral point (static margin -6.5% MAC): unstable.</p><p>So the baseline planform is stable but needs pitching-moment correction before it can fly at its best L/D: a reflexed centre-body or outboard airfoil, wing twist (washout), or a small trailing-edge elevon up-deflection.</p><p>Laterally the aircraft behaves: side-force and yawing-moment coefficients stay at or below about 10⁻³, with the largest value (C<sub>Y</sub> = 0.00105) at 15°. One possible cause is slightly asymmetric separation near the top of the sweep; that has not been checked against the flow field.</p></div></div>
     
   </section>
   <section class="mx-section" aria-labelledby="s6">
@@ -179,8 +190,7 @@
         <div>
           <h5>Connect</h5>
           <a href="mailto:mushabbarhn@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <div class="mx-footer__bottom">
