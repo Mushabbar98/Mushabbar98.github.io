@@ -65,10 +65,37 @@
   </section>
   <div class="mx-hero-fig">
     <figure class="mx-figure">
-          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="Pathlines coloured by velocity magnitude flowing over a blended-wing-body UAV, perspective view" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="Pathlines coloured by velocity magnitude flowing over a blended-wing-body UAV, perspective view" width="1983" height="1396"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
           <figcaption><b>FIG. 01</b><span>Pathlines over the upper surface, coloured by velocity magnitude (0–55 m/s).</span></figcaption>
         </figure>
   </div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>This aircraft has no tail. One wing has to lift it and keep it steady at the same time.</p></div><div><h3>What was done</h3><p>Air was simulated flowing over it at 180 km/h, with the nose at eleven different angles from slightly down to steeply up.</p></div><div><h3>What it showed</h3><p>It flies most efficiently at 6° nose-up and is naturally stable. But its nose wants to drop, so the shape needs a small change before it can fly balanced.</p></div></div></section>
+  <section class="mx-try" id="try" aria-labelledby="try-h">
+    <div class="mx-try__head"><h2 id="try-h">Tilt the wing</h2><p>Drag the slider and watch lift and drag change. The numbers come from the simulation results on this page.</p></div>
+    <div class="mx-try__body">
+      <div class="mx-try__scene">
+        <svg viewBox="0 20 720 380" role="img" aria-labelledby="try-svg"><title id="try-svg">Side view of a wing tilting in the airflow, with arrows for lift and drag</title>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="context-stroke"/></marker></defs>
+          <g class="t-air"><path d="M24,170 H104"/><path d="M24,240 H104"/><path d="M24,310 H104"/></g>
+          <text x="24" y="352" class="t-lab">Air, 50 m/s</text>
+          <path d="M150,240 H690" class="t-hor"/>
+          <g id="t-wing" transform="translate(420 240) rotate(6) scale(1.35)"><path d="M-190,6 C-186,-10 -150,-27 -88,-31 C-20,-35 80,-20 190,4 C110,10 20,17 -70,18 C-140,18 -188,16 -190,6 Z" class="t-body"/><path d="M-190,6 H190" class="t-chord"/></g>
+          <path id="t-lift" class="t-lift" marker-end="url(#ah)" d="M395,240 V140"/>
+          <path id="t-drag" class="t-drag" marker-end="url(#ah)" d="M395,240 H380"/>
+          <text class="t-lab t-lab--lift" x="24" y="58">Lift</text>
+          <text class="t-lab t-lab--drag" x="24" y="88">Drag, drawn 5× larger</text>
+        </svg>
+      </div>
+      <div class="mx-try__panel">
+        <label for="t-a">Nose angle <output id="t-ao" for="t-a">6°</output></label>
+        <input type="range" id="t-a" min="-4" max="15" step="0.5" value="6">
+        <div class="mx-try__set"><button type="button" data-a="0">Level</button><button type="button" data-a="6">Best glide</button><button type="button" data-a="15">Steepest tested</button></div>
+        <dl><div><dt>Lift</dt><dd id="t-l">369 N</dd></div><div><dt>Drag</dt><dd id="t-d">20.6 N</dd></div><div><dt>Lift per unit of drag</dt><dd id="t-r">17.9</dd></div></dl>
+        <p id="t-say" class="mx-try__say" aria-live="polite">The sweet spot: the most lift for each unit of drag. The lift could hold up about 38 kg.</p>
+      </div>
+    </div>
+    <p class="mx-try__note">Eleven angles were simulated, and values between them are estimated by straight lines. Forces are for the full aircraft at 50 m/s, without control surfaces. The side view is a simple drawing, not the real wing section.</p>
+  </section>
   <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Configuration</div><div class="mx-spec__v">Blended wing body, tailless</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Span · area · MAC</div><div class="mx-spec__v">1.60 m · 0.520 m² · 384 mm</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Flow</div><div class="mx-spec__v">50 m/s · Re 1.31 × 10⁶ · M 0.15</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Ansys Fluent · Workbench DPs · Python</div></div></div>
   <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>17.9</em></div><div class="mx-metric__l">maximum L/D, at α = 6°</div></div><div class="mx-metric"><div class="mx-metric__v">3.63 /rad</div><div class="mx-metric__l">lift-curve slope CLα (0.0634 /°)</div></div><div class="mx-metric"><div class="mx-metric__v">0.0106</div><div class="mx-metric__l">zero-lift drag CD0 · Oswald e = 0.90</div></div><div class="mx-metric"><div class="mx-metric__v">11% MAC</div><div class="mx-metric__l">static margin with CG at 25% MAC</div></div></div>
 
@@ -201,5 +228,55 @@
   </footer>
 
 
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('bwb-data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $('t-a');
+  function at(a, key) {
+    for (var i = 1; i < data.length; i++) {
+      if (a <= data[i].a) {
+        var p = data[i - 1], q = data[i];
+        return p[key] + (q[key] - p[key]) * (a - p.a) / (q.a - p.a);
+      }
+    }
+    return data[data.length - 1][key];
+  }
+  function say(a, L) {
+    var kg = Math.round(L / 9.81);
+    if (L < 0) return 'Nose down, the wing pushes the aircraft towards the ground instead of lifting it.';
+    if (a < 3) return 'A little lift for very little drag. The lift could hold up about ' + kg + ' kg.';
+    if (a < 5) return 'Lift is building faster than drag. It could hold up about ' + kg + ' kg.';
+    if (a !== 6 && a <= 7) return 'Close to the sweet spot. The lift could hold up about ' + kg + ' kg.';
+    if (a === 6) return 'The sweet spot: the most lift for each unit of drag. The lift could hold up about ' + kg + ' kg.';
+    if (a <= 10) return 'More lift, but each extra bit costs more drag. It could hold up about ' + kg + ' kg.';
+    if (a < 14) return 'Lift still climbs, but drag now rises much faster. It could hold up about ' + kg + ' kg.';
+    return 'Near the edge of the test. Lift has almost stopped growing while drag climbs quickly. It could hold up about ' + kg + ' kg.';
+  }
+  function num(v, d) { return v.toFixed(d).replace('-', '\u2212'); }
+  function draw() {
+    var a = parseFloat(input.value), L = at(a, 'L'), D = at(a, 'Dr');
+    var deg = num(a, a % 1 ? 1 : 0) + '\u00b0', k = 0.25;
+    $('t-ao').textContent = deg;
+    input.setAttribute('aria-valuetext', deg);
+    $('t-wing').setAttribute('transform', 'translate(420 240) rotate(' + a + ') scale(1.35)');
+    var y = 240 - L * k, x = 395 + D * 5 * k;
+    $('t-lift').setAttribute('d', 'M395,240 V' + y);
+    $('t-drag').setAttribute('d', 'M395,240 H' + x);
+    $('t-l').textContent = num(L, 0) + ' N';
+    $('t-d').textContent = num(D, 1) + ' N';
+    $('t-r').textContent = num(L / D, 1);
+    $('t-say').textContent = say(a, L);
+    document.querySelectorAll('.mx-try__set button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseFloat(b.dataset.a) === a));
+    });
+  }
+  input.addEventListener('input', draw);
+  document.querySelectorAll('.mx-try__set button').forEach(function (b) {
+    b.addEventListener('click', function () { input.value = b.dataset.a; draw(); });
+  });
+  draw();
+})();
+</script>
 </body>
 </html>
