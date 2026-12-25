@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Five Ways to Break a CFD Solver | Mushabbar Husnain Noor</title>
+<meta name="description" content="Five common CFD errors, broken on purpose in a browser solver: numerical diffusion, false drag, checkerboard pressure, staircase walls and impossible boundaries.">
+
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+<script src="assets/case.js"></script>
+
+<link rel="canonical" href="https://mushabbar98.github.io/Insight-Breaking-CFD.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Five Ways to Break a CFD Solver | Mushabbar Husnain Noor">
+<meta property="og:description" content="Five common CFD errors, broken on purpose in a browser solver: numerical diffusion, false drag, checkerboard pressure, staircase walls and impossible boundaries.">
+<meta property="og:url" content="https://mushabbar98.github.io/Insight-Breaking-CFD.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/img/flowlab/share-flow-lab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Five Ways to Break a CFD Solver, and What Each One Looks Like", "description": "Five common CFD errors, broken on purpose in a browser solver: numerical diffusion, false drag, checkerboard pressure, staircase walls and impossible boundaries.", "url": "https://mushabbar98.github.io/Insight-Breaking-CFD.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/flowlab/cylinder-wake.webp"}]}</script>
+<style>.fl-pair .mx-figure__frame{aspect-ratio:auto}.fl-pair .mx-figure__frame img{height:auto;object-fit:contain}</style>
+</head>
+<body>
+
+
+  <header class="nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="nav-brand"><span class="dot"></span>Mushabbar.Noor</a>
+      <nav class="nav-links">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html" class="active">Insights</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="Contact.dc.html" class="nav-cta">Start a project</a>
+        <button class="nav-toggle">Menu</button>
+      </div>
+    </div>
+  </header>
+  
+<div class="wrap breadcrumb"><a href="Home.dc.html">Home</a> / <a href="Insights.dc.html">Insights</a> / Breaking a CFD solver</div>
+<section class="sheet">
+  <div class="wrap pagehead">
+    <div class="kicker">CFD · Verification · 6 min read</div>
+    <h1>Five ways to break a CFD solver, and what each one looks like</h1>
+    <p class="lede" style="max-width:62ch;margin-top:16px;">A solver that crashes is easy to deal with. The dangerous one finishes, converges and hands you a smooth, colourful, wrong answer. I built Flow Lab with Claude, Anthropic's AI assistant. It is a set of CFD solvers that run in a web page, so these failures can be caused on purpose. Here are five of them.</p>
+  </div>
+</section>
+<section class="sheet">
+  <div class="wrap section" style="padding-top:0;">
+    <figure class="iac-hero" style="margin:0 0 48px;">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/cylinder-wake.webp" alt="Vorticity in the wake of a circular cylinder at Reynolds number 100, showing alternating blue and red vortices" width="1780" height="1106"></div>
+      <figcaption>The healthy case first: vorticity behind a cylinder at Re 100 on a curved mesh of 128 × 96 cells. Strouhal number 0.164, mean drag 1.344. Published values are 0.165 and 1.34 to 1.35.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>1. The scheme that smears, and the one that wiggles</h2>
+      <p>Take a square wave and carry it along at constant speed. Nothing should happen to it: the exact answer is the same square, moved. First-order upwind turns it into a soft hill. After about two trips round the domain on 98 cells, the peak has dropped from 1 to 0.79. The scheme is stable, and it behaves as if someone had added viscosity to the fluid.</p>
+      <p>Second-order central differencing has the opposite problem. It damps almost nothing but sends short waves at the wrong speed, so the square breaks into ripples and overshoots to 1.38.</p>
+      <div class="iac-pair fl-pair">
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/scheme-upwind.webp" alt="Square wave after two trips with first-order upwind, smeared into a low hill" width="1780" height="910" loading="lazy"></div>
+        <figcaption>First-order upwind: smeared. Mean error 0.156.</figcaption>
+      </figure>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/scheme-central.webp" alt="Square wave after two trips with central differencing, full of ripples" width="1780" height="910" loading="lazy"></div>
+        <figcaption>Second-order central: wiggles. Mean error 0.162.</figcaption>
+      </figure>
+      </div>
+
+      <p>The two mean errors are almost the same, which is a good reason not to judge a scheme by one number. A limited scheme (MUSCL with the superbee limiter) switches between the two behaviours cell by cell. It holds the edges, never exceeds 1, and cuts the mean error to about 0.02 after one and a half trips.</p>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/scheme-superbee.webp" alt="Square wave with MUSCL and the superbee limiter, edges kept sharp" width="1780" height="910" loading="lazy"></div>
+        <figcaption>MUSCL with superbee, same 98 cells. The edges stay within a few cells of the exact answer.</figcaption>
+      </figure>
+
+      <h2>2. Drag that does not exist</h2>
+      <p>The same smearing costs real numbers on an airfoil. This is a NACA 0012 at Mach 0.8 and 1.25° in inviscid flow. The mesh, the flux and the flow conditions are identical in both pictures. Only the order of the reconstruction changes.</p>
+      <div class="iac-pair fl-pair">
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/naca-first-order.webp" alt="Mach number around a NACA 0012 at Mach 0.8 with a first-order scheme" width="1780" height="1208" loading="lazy"></div>
+        <figcaption>First order: C<sub>L</sub> 0.286, C<sub>D</sub> 0.0416.</figcaption>
+      </figure>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/naca-transonic.webp" alt="Mach number around a NACA 0012 at Mach 0.8 with a second-order scheme, sharp upper-surface shock" width="1780" height="1208" loading="lazy"></div>
+        <figcaption>Second order: C<sub>L</sub> 0.343, C<sub>D</sub> 0.0239.</figcaption>
+      </figure>
+      </div>
+
+      <p>At a glance the two fields look alike, with the shock in roughly the right place in both. But first order loses 17% of the lift and reports 74% more drag, and all of that extra drag comes from the arithmetic. If a drag figure matters, ask which order it was run at before asking anything else.</p>
+      <h2>3. A pressure field like a chessboard</h2>
+      <p>Store velocity and pressure at the same cell centres, average them to the faces in the obvious way, and each cell stops feeling the pressure next door. It only sees the cells two steps away. A pressure that alternates high, low, high, low becomes invisible to the momentum equation, so nothing removes it.</p>
+      <div class="iac-pair fl-pair">
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/checkerboard.webp" alt="Pressure in a lid-driven cavity with a checkerboard pattern" width="956" height="946" loading="lazy"></div>
+        <figcaption>Without Rhie–Chow: about 3,000 iterations and still not converged.</figcaption>
+      </figure>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/rhie-chow.webp" alt="Smooth pressure in a lid-driven cavity" width="956" height="946" loading="lazy"></div>
+        <figcaption>With Rhie–Chow: converged in 600.</figcaption>
+      </figure>
+      </div>
+
+      <p>Both runs start from the same deliberately planted checkerboard. The Rhie–Chow correction adds a small pressure term to the face velocity that restores the link between neighbours, and the pattern disappears. Commercial collocated codes apply a correction of this kind for you, which is why few users ever see the problem it solves.</p>
+      <h2>4. A circle made of bricks</h2>
+      <p>Put a cylinder on a square grid and its surface becomes a staircase. The wake still sheds, and it still makes a convincing animation.</p>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/cylinder-staircase.webp" alt="Vorticity behind a cylinder built from square cells, with visible steps on its surface" width="1780" height="1106" loading="lazy"></div>
+        <figcaption>Same Reynolds number, square cells. Strouhal number 0.174 and mean drag 1.473, against 0.164 and 1.344 on the curved mesh.</figcaption>
+      </figure>
+
+      <p>The shedding frequency comes out about 6% high and the drag about 10% high. Not all of that is the staircase: this version also sits in a channel, and the walls squeeze the flow around the body. That is a lesson of its own. Real set-ups usually carry several errors at once, and the final number does not tell you how much each one contributed.</p>
+      <h2>5. The problem that has no answer</h2>
+      <p>This is my favourite, because the picture is so believable. Fluid enters a channel on the left, passes a block, and rolls up into a tidy pair of vortices.</p>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/bc-no-outlet.webp" alt="Speed and streamlines in a channel with an inlet but no outlet, showing plausible-looking vortices" width="1780" height="704" loading="lazy"></div>
+        <figcaption>An inlet, three walls and no outlet. It looks like a flow. It cannot be one.</figcaption>
+      </figure>
+
+      <p>There is no way out. Mass goes in and never leaves, which is impossible for an incompressible fluid. The solver does not crash. It leaves a divergence of 0.257 behind, against 0.00017 for the same channel with an outlet. Nothing in the contour plot gives it away. The mass balance does, in one line.</p>
+      <figure class="figure" style="margin:32px 0;">
+        <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure"><img src="assets/img/flowlab/bc-correct.webp" alt="Speed and streamlines in the same channel with a proper outlet" width="1780" height="704" loading="lazy"></div>
+        <figcaption>The same channel with an outlet on the right: one recirculation zone behind the block, and mass is conserved.</figcaption>
+      </figure>
+
+      <h2>What to take from this</h2>
+      <ul>
+        <li><strong>Check the balances before the contours.</strong> Mass in against mass out catches the fifth case at once.</li>
+        <li><strong>Change one thing and run again.</strong> Swap the scheme, refine the mesh, move the boundary. If the answer moves, it was not yet an answer.</li>
+        <li><strong>Test against something known.</strong> Pick a case with a published result that looks like your problem, and run that first.</li>
+      </ul>
+      <p>I hold Flow Lab to the last rule as well. It carries 33 benchmarks that compare its solvers with exact solutions, published data or independent calculations. All 33 were inside their limits when I prepared this article. The <a href="Project-Flow-Lab.dc.html">project page</a> shows a selection of them, along with what the solvers cannot do.</p>
+      <p><em>Credit: Flow Lab and this article were made with the help of Claude, Anthropic's AI assistant.</em></p>
+    </div>
+    <div class="btn-row" style="margin-top:40px;">
+      <a href="Project-Flow-Lab.dc.html" class="btn primary">Read the project</a>
+      <a href="Contact.dc.html" class="btn">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Mushabbar.Noor</div>
+          <p style="max-width:34ch;">Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+            <a href="Gallery.dc.html">Gallery</a>
+            <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>

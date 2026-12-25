@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Flow Lab: CFD Solvers in the Browser — Mushabbar Husnain Noor</title>
+<meta name="description" content="Flow Lab: 38 interactive fluid dynamics labs with live CFD solvers in the browser, from SIMPLE and LBM to DSMC, checked by 33 built-in benchmarks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mhn.css">
+<script src="assets/case.js"></script>
+
+<link rel="canonical" href="https://mushabbar98.github.io/Project-Flow-Lab.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Flow Lab: CFD Solvers in the Browser — Mushabbar Husnain Noor">
+<meta property="og:description" content="Flow Lab: 38 interactive fluid dynamics labs with live CFD solvers in the browser, from SIMPLE and LBM to DSMC, checked by 33 built-in benchmarks.">
+<meta property="og:url" content="https://mushabbar98.github.io/Project-Flow-Lab.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/img/flowlab/share-flow-lab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Flow Lab: CFD Solvers in the Browser", "description": "Flow Lab: 38 interactive fluid dynamics labs with live CFD solvers in the browser, from SIMPLE and LBM to DSMC, checked by 33 built-in benchmarks.", "url": "https://mushabbar98.github.io/Project-Flow-Lab.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/flowlab/cylinder-wake.webp"}]}</script>
+<style>.mx-table.fl-mods td,.mx-table.fl-mods th{text-align:left;white-space:normal}.fl-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.fl-video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--line-100)}</style>
+</head>
+<body>
+
+
+  <header class="mx-nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="mx-nav__brand">Mushabbar.Noor</a>
+      <nav class="mx-nav__links" aria-label="Main">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html" aria-current="page">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html">Insights</a>
+      </nav>
+      <div class="mx-nav__right">
+        <a href="Contact.dc.html" class="mx-btn mx-btn--primary mx-btn--sm">Start a project</a>
+        <button class="mx-btn mx-btn--sm mx-nav__toggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+<main>
+<div class="wrap">
+  <div class="mx-crumb"><a href="Home.dc.html">Home</a> / <a href="Projects.dc.html">Projects</a> / Flow Lab</div>
+  <section class="mx-case-hero">
+    <div>
+      <div class="mx-kicker">Independent project · CFD software · Education</div>
+      <h1>Flow Lab: CFD Solvers That Run in the Browser</h1>
+    </div>
+    <div>
+      <p class="mx-lede">An interactive laboratory for learning fluid dynamics and CFD. Every picture in it comes from a solver running live in the browser, shown with its equations, its source code and a benchmark suite.</p>
+      <div class="mx-tags"><span class="mx-tag">CFD</span><span class="mx-tag">Solver development</span><span class="mx-tag">Verification</span><span class="mx-tag">JavaScript</span></div>
+    </div>
+  </section>
+  <div class="mx-hero-fig">
+    <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/flowlab/app-start.webp" alt="Flow Lab start page with a live vortex street behind a cylinder" width="2160" height="1350" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 01</b><span>The start page. The wake is a lattice Boltzmann solver running live, and dragging across it adds a wall.</span></figcaption>
+        </figure>
+        
+  </div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>Most people learn CFD through large commercial programs that hide the method. You see the final picture, not the steps or the mistakes behind it.</p></div><div><h3>What was done</h3><p>The solvers were developed with Claude, Anthropic's AI assistant, and put in a web page. Any setting can be changed, broken safely and traced back to the code.</p></div><div><h3>What it showed</h3><p>All 33 built-in tests land inside their set limits when compared with exact, published or independently calculated answers.</p></div></div></section>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Type</div><div class="mx-spec__v">Browser-based app</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Coverage</div><div class="mx-spec__v">1D and 2D, continuum to free molecular</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Runs on</div><div class="mx-spec__v">One processor core, in the browser</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Built with</div><div class="mx-spec__v">Claude (Anthropic) · JavaScript · KaTeX</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>33 / 33</em></div><div class="mx-metric__l">benchmarks inside their limits</div></div><div class="mx-metric"><div class="mx-metric__v">38</div><div class="mx-metric__l">interactive labs</div></div><div class="mx-metric"><div class="mx-metric__v">7</div><div class="mx-metric__l">algorithm maps, one equation at a time</div></div><div class="mx-metric"><div class="mx-metric__v">0.2%</div><div class="mx-metric__l">or closer to the published mean drag of a cylinder at Re 100</div></div></div>
+
+  <section class="mx-section" aria-labelledby="s1">
+    <div class="mx-eyebrow"><span class="mx-idx">01</span>Objective</div>
+    <div class="mx-text"><h2 id="s1">Learn CFD by breaking it</h2><div><p>Commercial CFD codes are built to protect the user. They pick stable schemes, add corrections quietly and stop bad set-ups early. That is right for production work, but it hides why those protections exist.</p><p>Flow Lab does the opposite. It lets you choose the wrong scheme, leave out the outlet or switch off the Rhie–Chow correction, then shows what happens. Ready-made experiments set up the classic failures in one click.</p></div></div>
+    
+  </section>
+
+  <section class="mx-section" aria-labelledby="s2">
+    <div class="mx-eyebrow"><span class="mx-idx">02</span>Contents</div>
+    <div class="mx-text"><h2 id="s2">What is inside</h2><div><p>The 38 labs cover the path from a single advection equation to hypersonic rarefied flow. Each one ends with the governing equation, its discrete form and the code that is running on the page.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table fl-mods"><thead><tr><th>Section</th><th>What runs in it</th></tr></thead><tbody><tr><td>Fundamentals</td><td>Exact flows, potential flow, airfoil panel method, gas dynamics</td></tr><tr><td>Numerics</td><td>8 schemes, 4 time integrators, stability, shock tubes with 4 fluxes</td></tr><tr><td>Mesh</td><td>Cartesian, O-grid, C-grid and Delaunay, with quality metrics</td></tr><tr><td>Incompressible</td><td>Projection, SIMPLE, PISO, lattice Boltzmann</td></tr><tr><td>Compressible</td><td>Finite-volume Euler and laminar Navier–Stokes, explicit and LU-SGS</td></tr><tr><td>Turbulence</td><td>Mixing length, Spalart–Allmaras, k-ω SST</td></tr><tr><td>Linear solvers</td><td>Jacobi, Gauss–Seidel, SOR, CG, GMRES, multigrid</td></tr><tr><td>Instability and chaos</td><td>Kelvin–Helmholtz, Rayleigh–Taylor, convection, Orr–Sommerfeld, Lorenz</td></tr><tr><td>Rarefied gas</td><td>Slip flow, BGK and DSMC, from continuum to free molecular</td></tr></tbody></table></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s3">
+    <div class="mx-eyebrow"><span class="mx-idx">03</span>Algorithm map</div>
+    <div class="mx-text"><h2 id="s3">One equation at a time</h2><div><p>Textbooks list the steps of SIMPLE. The algorithm map runs them. Each press solves one equation and shows which variables it read, which it wrote and what changed in the field.</p><p>Maps are included for projection, SIMPLE, PISO, density-based, k-ω SST, lattice Boltzmann and DSMC solvers, so the methods can be compared side by side.</p></div></div>
+    <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/flowlab/app-algorithm-map.webp" alt="Algorithm map of SIMPLE showing each equation as a step, with the variables it reads and writes" width="2160" height="1350" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 02</b><span>The algorithm map stopped at step 7 of SIMPLE. Correcting the velocity cuts the mass error from 0.0245 to 0.00043, and raises the momentum error at the same time.</span></figcaption>
+        </figure>
+        
+  </section>
+
+  <section class="mx-section" aria-labelledby="s4">
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>Results</div>
+    <div class="mx-text"><h2 id="s4">What the solvers produce</h2><div><p>The cylinder wake is available on a curved mesh and on square cells. The square-cell version turns the surface into a staircase inside a channel, and both drag and shedding frequency come out too high.</p><p>The compressible solver uses a cell-centred finite-volume method with Roe, HLLC, AUSM or Rusanov fluxes on structured or triangular meshes.</p></div></div>
+    <div class="mx-compare">
+        <div class="mx-compare__bar"><span class="mx-compare__label">Cylinder at Re 100 · select mesh</span><div class="mx-seg" role="tablist"><button role="tab" data-show="curved" aria-selected="true">Curved mesh</button><button role="tab" data-show="stair" aria-selected="false">Square cells</button></div></div>
+        <figure class="mx-figure" data-id="curved">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 03"><img src="assets/img/flowlab/cylinder-wake.webp" alt="Vorticity behind a cylinder on a curved mesh" width="1780" height="1106" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 03</b><span>Curved mesh, 128 × 96 cells: Strouhal 0.164, mean C<sub>D</sub> 1.344.</span></figcaption>
+        </figure>
+        <figure class="mx-figure is-hidden" data-id="stair">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 04"><img src="assets/img/flowlab/cylinder-staircase.webp" alt="Vorticity behind a cylinder built from square cells" width="1780" height="1106" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 04</b><span>Square cells in a channel: Strouhal 0.174, mean C<sub>D</sub> 1.473.</span></figcaption>
+        </figure>
+        </div><div class="mx-figs mx-figs--2-auto">
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 05"><img src="assets/img/flowlab/mach3-step.webp" alt="Numerical schlieren of a Mach 3 wind tunnel with a step" width="1780" height="748" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 05</b><span>Mach 3 wind tunnel with a step, shown as density gradient at t = 4.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 06"><img src="assets/img/flowlab/naca-cp.webp" alt="Pressure coefficient on the airfoil surface with a sharp jump at the shock" width="1780" height="650" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 06</b><span>Surface pressure on a NACA 0012 at Mach 0.8, α 1.25°. The upper-surface shock sits near 63% chord.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 07"><img src="assets/img/flowlab/naca-transonic.webp" alt="Mach number around a NACA 0012 airfoil at Mach 0.8" width="1780" height="1208" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 07</b><span>Mach number for the same airfoil on 11,520 cells: C<sub>L</sub> 0.343.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 08"><img src="assets/img/flowlab/riemann-2d.webp" alt="Density in a two-dimensional Riemann problem" width="956" height="948" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 08</b><span>2D Riemann problem on 27,225 cells: four shocks meet and form a jet.</span></figcaption>
+        </figure>
+        </div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s5">
+    <div class="mx-eyebrow"><span class="mx-idx">05</span>Instability and rarefied gas</div>
+    <div class="mx-text"><h2 id="s5">Beyond the usual cases</h2><div><p>Further labs follow small disturbances as they grow into vortices, plumes and turbulence, and check the measured growth rates against linear theory. The Knudsen section covers what happens when the gas is too thin for Navier–Stokes, using kinetic (BGK) and particle (DSMC) solvers.</p></div></div>
+    <figure class="mx-figure" style="margin-bottom:48px"><video class="fl-video" src="assets/video/flowlab-kh.mp4" poster="assets/img/flowlab/poster-kh.webp" muted loop playsinline controls preload="metadata" aria-label="Animation of a shear layer rolling up into vortices"></video><figcaption><b>VIDEO</b><span>Kelvin–Helmholtz instability: a shear layer rolls up and the vortices pair.</span></figcaption></figure><div class="mx-figs mx-figs--2-auto">
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 09"><img src="assets/img/flowlab/cascade.webp" alt="Vorticity in decaying two-dimensional turbulence" width="1052" height="1042" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 09</b><span>Decaying 2D turbulence on a 256 × 256 spectral grid. Small vortices merge into larger ones.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 10"><img src="assets/img/flowlab/chaotic-mixing.webp" alt="Orange dye stretched through a blue map of stretching rate, with white unmixed islands" width="1013" height="1004" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 10</b><span>Chaotic mixing. Dark blue stretches fast; the white islands barely mix.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 11"><img src="assets/img/flowlab/ogrid-mesh.webp" alt="O-grid cells around a NACA 4415 airfoil coloured by aspect ratio" width="1780" height="1226" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 11</b><span>The mesh generator: a 4,800-cell O-grid around a NACA 4415, coloured by cell aspect ratio. The mean is 2.1. The colour scale stops at 5, and a few thin cells at the nose go higher, up to 39.</span></figcaption>
+        </figure>
+        <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 12"><img src="assets/img/flowlab/dsmc-cylinder.webp" alt="Density of rarefied gas around a cylinder at Mach 6 and Knudsen number 0.1" width="1780" height="1122" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 12</b><span>Mach 6 flow at Kn 0.1, solved with about 35,000 simulated molecules. The shock is thick and blurred because the gas is thin.</span></figcaption>
+        </figure>
+        </div><div style="margin-bottom:48px"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 13"><img src="assets/img/flowlab/convection.webp" alt="Temperature in thermal convection with rising hot plumes and falling cold plumes" width="1780" height="486" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 13</b><span>Rayleigh–Bénard convection at Ra ≈ 4 × 10⁶, time-averaged Nusselt number about 10.</span></figcaption>
+        </figure>
+        </div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s6">
+    <div class="mx-eyebrow"><span class="mx-idx">06</span>Verification</div>
+    <div class="mx-text"><h2 id="s6">Checked, not just coloured</h2><div><p>The benchmark suite runs in the browser and takes about a minute. The table shows 12 of the 33 tests from a complete run in December 2026.</p><p>The limits are set by hand and allow for the coarse grids used on a web page, from 0.0001% for the spectral solver to 8% for bow-shock stand-off.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>Test</th><th>Flow Lab</th><th>Reference</th><th>Source</th></tr></thead><tbody><tr><td>Cavity Re 100, largest u error</td><td>0.0021</td><td>below 0.01</td><td>Ghia et al. 1982</td></tr><tr><td>Cylinder Re 100, Strouhal number</td><td>0.1643</td><td>0.165</td><td>Liu 1998; Linnick &amp; Fasel 2005</td></tr><tr><td>Cylinder Re 100, mean C<sub>D</sub></td><td>1.347</td><td>1.345</td><td>Liu 1998; Linnick &amp; Fasel 2005</td></tr><tr><td>Mach 2.5, 15° wedge, shock angle</td><td>36.98°</td><td>36.94°</td><td>θ–β–M relation</td></tr><tr><td>Mach 4 cylinder, stand-off / radius</td><td>0.543</td><td>0.517</td><td>Billig correlation</td></tr><tr><td>NACA 0012, M 0.8, α 1.25°, C<sub>L</sub></td><td>0.349</td><td>0.35</td><td>Typical published Euler result</td></tr><tr><td>Sod tube, contact density</td><td>0.4262</td><td>0.4263</td><td>Exact Riemann solution</td></tr><tr><td>Channel Re<sub>τ</sub> 2000, k-ω SST, u⁺ at y⁺ 100</td><td>16.36</td><td>16.92</td><td>Reichardt profile</td></tr><tr><td>Channel flow, critical Reynolds number</td><td>5,772</td><td>5,772</td><td>Orszag 1971</td></tr><tr><td>Convection onset, critical Rayleigh number</td><td>1,705</td><td>1,708</td><td>Linear theory</td></tr><tr><td>Rarefied channel, lowest flow rate</td><td>1.538</td><td>1.538</td><td>Linearised BGK, literature</td></tr><tr><td>Cylinder at Kn 20, DSMC C<sub>D</sub></td><td>2.246</td><td>2.304</td><td>Free-molecular formula</td></tr></tbody></table></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s7">
+    <div class="mx-eyebrow"><span class="mx-idx">07</span>Limits</div>
+    <div class="mx-text"><h2 id="s7">What it does not do</h2><div><p>Everything is one- or two-dimensional and runs on a single processor core. Turbulence models run in the channel and flat-plate labs and are not coupled to the airfoil solver. There is no CAD import, 3D meshing or combustion.</p><p>It is a tool for understanding methods, not for signing off a design.</p></div></div>
+    
+  </section>
+
+  <section class="mx-outcome" aria-label="Outcome">
+    <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
+    <div><p>A working CFD laboratory that shows its own equations and code, and tests its solvers against known answers.</p><span class="mx-fine">Credit: developed with Claude, Anthropic's AI assistant.</span><div class="fl-cta"><a class="mx-btn mx-btn--primary" href="Insight-Breaking-CFD.dc.html">Read: five ways to break a solver</a></div></div>
+  </section>
+  <a class="mx-next" href="Project-BWB-UAV.dc.html">
+    <div class="mx-next__body">
+      <div><div class="mx-kicker" style="margin:0;">Next case study · UAV aerodynamics</div><div class="mx-next__title">Blended-Wing-Body UAV: Angle-of-Attack Sweep</div></div>
+      <span class="mx-btn mx-btn--primary" style="align-self:flex-start;">View project <span class="mx-arrow">→</span></span>
+    </div>
+    <div class="mx-next__media"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="" loading="lazy"></div>
+  </a>
+</div>
+</main>
+  <footer class="mx-footer">
+    <div class="wrap">
+      <div class="mx-footer__grid">
+        <div>
+          <div class="mx-footer__brand">Mushabbar.Noor</div>
+          <p>Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+          <a href="Gallery.dc.html">Gallery</a>
+          <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mx-footer__bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
