@@ -37,6 +37,11 @@
 .tk-dia svg{display:block;width:100%;height:auto}
 .tk-dia figcaption{padding-top:12px;font-family:var(--font-mono);font-size:12px;line-height:18px;color:var(--ink-faint)}
 .tk-cfd .mx-figure__frame,.tk-cfd img{aspect-ratio:4/3!important}.tk-cfd img{object-fit:cover!important}
+/* Wide screens: the two posters sit in the empty space to the right of the text. */
+@media(min-width:1100px){
+.tk-body{position:relative}
+.tk-body .tk-posters{position:absolute;top:6px;left:calc(100% + 64px);width:calc(min(1280px,100vw - 80px) - 100% - 64px);grid-template-columns:1fr;gap:28px;margin:0}
+}
 </style>
 </head>
 <body>
@@ -71,9 +76,13 @@
 </section>
 <section class="sheet">
   <div class="wrap section" style="padding-top:0;">
-    <div class="prose">
+    <figure class="iac-hero" style="margin:0 0 48px;">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/talk/presenting-wide.webp" alt="Mushabbar Husnain Noor presenting CFD results at a lectern, beside a projector screen and a research poster" width="1280" height="670"></div>
+      <figcaption>Presenting CFD results at AeroFlux Lab, Air University, Islamabad. This photo is from an earlier talk, not the webinar.</figcaption>
+    </figure>
+    <div class="prose tk-body">
       <p>The webinar was organised by <a href="https://www.linkedin.com/company/aerospace-enthusiasts/posts/" target="_blank" rel="noopener">Aerospace Enthusiasts</a>, with the <a href="https://www.linkedin.com/company/aiaa-ist-chapter/home/" target="_blank" rel="noopener">AIAA student branch at the Institute of Space Technology</a> as promotion partner. I shared the session with Dr. Atif Mahmood Khaki, a postdoctoral fellow at KFUPM, who spoke about spacecraft autonomy.</p>
-      <div class="iac-pair">
+      <div class="iac-pair tk-posters">
       <figure class="figure" style="margin:32px 0;">
         <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge image"><img src="assets/img/talk/poster-webinar.webp" alt="Webinar poster showing speakers Dr. Atif Mahmood Khaki and Mushabbar Husnain Noor, Saturday 21 November 2026" loading="lazy"></div>
         <figcaption>The joint session poster.</figcaption>
