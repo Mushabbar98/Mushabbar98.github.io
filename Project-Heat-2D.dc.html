@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>2D Transient Heat Conduction Solver in Python — Mushabbar Husnain Noor</title>
+<meta name="description" content="A 2D transient heat conduction solver written in Python: heat spreading through a square plate, with an animation, a stability check and comparison against the exact solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mhn.css">
+<script src="assets/case.js"></script>
+
+<link rel="canonical" href="https://mushabbar98.github.io/Project-Heat-2D.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="2D Transient Heat Conduction Solver in Python — Mushabbar Husnain Noor">
+<meta property="og:description" content="A 2D transient heat conduction solver written in Python: heat spreading through a square plate, with an animation, a stability check and comparison against the exact solution.">
+<meta property="og:url" content="https://mushabbar98.github.io/Project-Heat-2D.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/img/heat2d/share-heat-2d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "2D Transient Heat Conduction Solver in Python", "description": "A 2D transient heat conduction solver written in Python: heat spreading through a square plate, with an animation, a stability check and comparison against the exact solution.", "url": "https://mushabbar98.github.io/Project-Heat-2D.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/heat2d/final-field.webp"}]}</script>
+<style>.eqn{margin:0 0 48px;padding:24px;border:1px solid var(--line-100);background:var(--bg-100);font-family:var(--font-mono);font-size:clamp(13px,1.6vw,17px);line-height:2.1;color:var(--ink);overflow-x:auto}.eqn span{display:block;font-size:12px;line-height:1.6;color:var(--ink-faint)}.eqn span+*{margin-bottom:12px}.eqn div{white-space:nowrap}.mx-table.t4 th,.mx-table.t4 td{white-space:normal}.ht-video{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#07090b;border:1px solid var(--line-100)}.ht-mid{max-width:900px}</style>
+</head>
+<body>
+
+
+  <header class="mx-nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="mx-nav__brand">Mushabbar.Noor</a>
+      <nav class="mx-nav__links" aria-label="Main">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html" aria-current="page">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html">Insights</a>
+      </nav>
+      <div class="mx-nav__right">
+        <a href="Contact.dc.html" class="mx-btn mx-btn--primary mx-btn--sm">Start a project</a>
+        <button class="mx-btn mx-btn--sm mx-nav__toggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+<main>
+<div class="wrap">
+  <div class="mx-crumb"><a href="Home.dc.html">Home</a> / <a href="Projects.dc.html">Projects</a> / <a href="Projects.dc.html#computational-mechanics">Computational mechanics</a> / 2D heat conduction</div>
+  <section class="mx-case-hero">
+    <div>
+      <div class="mx-kicker">Computational mechanics · Heat transfer</div>
+      <h1>2D Transient Heat Conduction Solver</h1>
+    </div>
+    <div>
+      <p class="mx-lede">A Python solver that follows heat as it spreads through a square plate from one hot edge.</p>
+      <div class="mx-tags"><span class="mx-tag">Python</span><span class="mx-tag">Finite differences</span><span class="mx-tag">Heat transfer</span><span class="mx-tag">Animation</span></div>
+    </div>
+  </section>
+  <div class="mx-figs mx-figs--2-auto">
+    <figure class="mx-figure"><video class="ht-video" id="htv" src="assets/video/heat-2d.mp4" poster="assets/img/heat2d/poster.webp" muted loop playsinline controls preload="metadata" aria-label="Animation of heat spreading into a square plate from its hot bottom edge"></video><figcaption><b>VIDEO</b><span>Heat entering the plate from the bottom edge, from t = 0 to 49.75. The white lines join points at the same temperature.</span></figcaption></figure>
+    <figure class="mx-figure">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/heat2d/final-field.webp" alt="Temperature in the plate at the final time, with labelled arch-shaped contour lines from 25 to 400" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 01</b><span>Temperature at t = 49.95. The contours arch because the cold sides pull heat out.</span></figcaption>
+    </figure>
+  </div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>A square plate starts at 0. Its bottom edge is suddenly held at 500 while the other three edges stay at 0. How does the heat spread?</p></div><div><h3>What was done</h3><p>The 1D heat solver was extended to two directions, checked for stability, and its results turned into an animation.</p></div><div><h3>What it showed</h3><p>Heat moves in as a flat front, then bends into arches as the cold sides take effect. The centre is within 0.1 of the exact solution.</p></div></div></section>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Method</div><div class="mx-spec__v">Explicit finite differences (FTCS)</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Grid</div><div class="mx-spec__v">50 × 50 points, 1,000 time levels</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Boundaries</div><div class="mx-spec__v">One edge at 500, three at 0</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Python · NumPy · Matplotlib</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>0.1</em></div><div class="mx-metric__l">error at the plate centre at the final time, on a 500 temperature difference</div></div><div class="mx-metric"><div class="mx-metric__v">0.48</div><div class="mx-metric__l">combined diffusion number, below the 0.5 limit</div></div><div class="mx-metric"><div class="mx-metric__v">4×</div><div class="mx-metric__l">smaller error at the centre each time the grid spacing is halved</div></div><div class="mx-metric"><div class="mx-metric__v">2.3 million</div><div class="mx-metric__l">point updates in one run</div></div></div>
+
+  <section class="mx-section" aria-labelledby="s1">
+    <div class="mx-eyebrow"><span class="mx-idx">01</span>Method</div>
+    <div class="mx-text"><h2 id="s1">One more direction for the heat to go</h2><div><p>The plate measures 50 by 50 with a thermal diffusivity of 5, in any consistent set of units. Heat can now move in both x and y.</p><p>Each new temperature depends on the point itself and its four neighbours at the previous step: left, right, below and above.</p></div></div>
+    <div class="eqn"><span>Heat equation</span><div>∂T/∂t = α (∂²T/∂x² + ∂²T/∂y²)</div><span>Update for every interior point i, j</span><div>T<sub>i,j</sub><sup>n+1</sup> = T<sub>i,j</sub><sup>n</sup> + r<sub>x</sub> (T<sub>i+1,j</sub><sup>n</sup> − 2T<sub>i,j</sub><sup>n</sup> + T<sub>i−1,j</sub><sup>n</sup>) + r<sub>y</sub> (T<sub>i,j+1</sub><sup>n</sup> − 2T<sub>i,j</sub><sup>n</sup> + T<sub>i,j−1</sub><sup>n</sup>)</div><span>Diffusion numbers</span><div>r<sub>x</sub> = α Δt / Δx² &nbsp; r<sub>y</sub> = α Δt / Δy²</div></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s2">
+    <div class="mx-eyebrow"><span class="mx-idx">02</span>Stability</div>
+    <div class="mx-text"><h2 id="s2">Two directions, half the time step</h2><div><p>In 2D the two diffusion numbers share the same limit: r<sub>x</sub> + r<sub>y</sub> must be 0.5 or less. On the same grid, that halves the largest time step compared with 1D.</p><p>The limit here is a time step of 0.052. The project uses 0.05, which gives a total of 0.48. At 0.055 the same run blows up to values near 10<sup>40</sup>.</p></div></div>
+    
+  </section>
+
+  <section class="mx-section" aria-labelledby="s3">
+    <div class="mx-eyebrow"><span class="mx-idx">03</span>Results</div>
+    <div class="mx-text"><h2 id="s3">From a flat front to an arch</h2><div><p>Early on, most of the plate behaves like the 1D case and the front is nearly flat. Only the areas near the cold sides look different.</p><p>Later, heat escapes through the sides and the contours bend into arches. At the final time the centre is at about 97. Its steady value is 125, exactly a quarter of the hot edge, so the plate is still warming up.</p></div></div>
+    <figure class="mx-figure">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/heat2d/snapshots.webp" alt="Four temperature fields side by side at times 1, 5, 15 and 49.95" width="2100" height="615" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 02</b><span>The plate at four times. Contours are at 25, 50, 100, 200, 300 and 400.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s4">
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>Verification</div>
+    <div class="mx-text"><h2 id="s4">Checked against the exact solution</h2><div><p>This problem also has an exact series solution. Along a line up the middle of the plate, the solver points sit on the exact curves.</p><p>At the centre, halving the grid spacing cuts the error by four, which is the second-order behaviour the method should have. The grids in the table have an odd number of points, so that one of them sits exactly at the centre.</p><p>The two hot corners are the exception. There the edge temperature jumps from 500 to 0 at a single point, and the grid point next to it stays about 3.6 off however fine the grid is. The affected area shrinks as the grid is refined.</p></div></div>
+    <figure class="mx-figure ht-mid">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 03"><img src="assets/img/heat2d/exact-check.webp" alt="Solver points lying on the exact solution curves along the middle of the plate at four times" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 03</b><span>Solver (points) against the exact solution (lines) along x = 25.5, the grid line nearest the middle.</span></figcaption>
+    </figure>
+    <div class="mx-table-wrap" style="margin-top:48px"><table class="mx-table t4"><thead><tr><th>Grid</th><th>Spacing</th><th>Centre error at t = 49.95</th><th>Improvement</th></tr></thead><tbody><tr><td>13 × 13</td><td>4.17</td><td>0.913</td><td>–</td></tr><tr><td>25 × 25</td><td>2.08</td><td>0.229</td><td>4.0×</td></tr><tr><td>49 × 49</td><td>1.04</td><td>0.0573</td><td>4.0×</td></tr><tr><td>97 × 97</td><td>0.52</td><td>0.0143</td><td>4.0×</td></tr><tr><td>193 × 193</td><td>0.26</td><td>0.0036</td><td>4.0×</td></tr></tbody></table></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s5">
+    <div class="mx-eyebrow"><span class="mx-idx">05</span>Limits</div>
+    <div class="mx-text"><h2 id="s5">What is left out</h2><div><p>The material properties are constant, the edges are held at fixed temperatures, and no heat is lost from the faces of the plate. Fine grids get expensive quickly: halving the spacing means four times the points and four times the steps, so about 16 times the work.</p></div></div>
+    
+  </section>
+
+  <section class="mx-outcome" aria-label="Outcome">
+    <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
+    <div><p>A 2D heat conduction solver with a known stability limit, a measured error and an animation of the full run.</p></div>
+  </section>
+  <a class="mx-next" href="Project-BWB-UAV.dc.html">
+    <div class="mx-next__body">
+      <div><div class="mx-kicker" style="margin:0;">Next case study · UAV aerodynamics</div><div class="mx-next__title">Blended-Wing-Body UAV: Angle-of-Attack Sweep</div></div>
+      <span class="mx-btn mx-btn--primary" style="align-self:flex-start;">View project <span class="mx-arrow">→</span></span>
+    </div>
+    <div class="mx-next__media"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="" loading="lazy"></div>
+  </a>
+</div>
+<script>{const v=document.getElementById('htv');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const p=v.play();if(p)p.catch(()=>{})}}</script>
+</main>
+  <footer class="mx-footer">
+    <div class="wrap">
+      <div class="mx-footer__grid">
+        <div>
+          <div class="mx-footer__brand">Mushabbar.Noor</div>
+          <p>Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+          <a href="Gallery.dc.html">Gallery</a>
+          <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mx-footer__bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
