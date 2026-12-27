@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Projectile Motion with Air Drag in Python — Mushabbar Husnain Noor</title>
+<meta name="description" content="A Python solver for projectile motion with quadratic air drag using the Euler method, with an animation and an accuracy check against the exact drag-free solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mhn.css">
+<script src="assets/case.js"></script>
+
+<link rel="canonical" href="https://mushabbar98.github.io/Project-Projectile-Drag.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Projectile Motion with Air Drag in Python — Mushabbar Husnain Noor">
+<meta property="og:description" content="A Python solver for projectile motion with quadratic air drag using the Euler method, with an animation and an accuracy check against the exact drag-free solution.">
+<meta property="og:url" content="https://mushabbar98.github.io/Project-Projectile-Drag.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/img/projectile/share-projectile.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Projectile Motion with Air Drag in Python", "description": "A Python solver for projectile motion with quadratic air drag using the Euler method, with an animation and an accuracy check against the exact drag-free solution.", "url": "https://mushabbar98.github.io/Project-Projectile-Drag.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/projectile/trajectory.webp"}]}</script>
+<style>.eqn{margin:0 0 48px;padding:24px;border:1px solid var(--line-100);background:var(--bg-100);font-family:var(--font-mono);font-size:clamp(13px,1.6vw,17px);line-height:2.1;color:var(--ink);overflow-x:auto}.eqn span{display:block;font-size:12px;line-height:1.6;color:var(--ink-faint)}.eqn span+*{margin-bottom:12px}.eqn div{white-space:nowrap}.mx-table.t4 th,.mx-table.t4 td{white-space:normal}.ht-video{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#07090b;border:1px solid var(--line-100)}.ht-mid{max-width:900px}</style>
+</head>
+<body>
+
+
+  <header class="mx-nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="mx-nav__brand">Mushabbar.Noor</a>
+      <nav class="mx-nav__links" aria-label="Main">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html" aria-current="page">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html">Insights</a>
+      </nav>
+      <div class="mx-nav__right">
+        <a href="Contact.dc.html" class="mx-btn mx-btn--primary mx-btn--sm">Start a project</a>
+        <button class="mx-btn mx-btn--sm mx-nav__toggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+<main>
+<div class="wrap">
+  <div class="mx-crumb"><a href="Home.dc.html">Home</a> / <a href="Projects.dc.html">Projects</a> / <a href="Projects.dc.html#computational-mechanics">Computational mechanics</a> / Projectile with drag</div>
+  <section class="mx-case-hero">
+    <div>
+      <div class="mx-kicker">Computational mechanics · Dynamics</div>
+      <h1>Projectile Motion with Air Drag</h1>
+    </div>
+    <div>
+      <p class="mx-lede">A Python solver that follows a thrown object through the air, and shows how much drag changes its path.</p>
+      <div class="mx-tags"><span class="mx-tag">Python</span><span class="mx-tag">Euler method</span><span class="mx-tag">Dynamics</span><span class="mx-tag">Animation</span></div>
+    </div>
+  </section>
+  <div class="mx-figs mx-figs--2-auto">
+    <figure class="mx-figure"><video class="ht-video" id="htv" src="assets/video/projectile.mp4" poster="assets/img/projectile/poster.webp" muted loop playsinline controls preload="metadata" aria-label="Animation of an object thrown at 45 degrees, with and without air drag, above a plot of speed against time"></video><figcaption><b>VIDEO</b><span>The same launch with and without drag, at half speed. The lower plot shows how fast each one is moving.</span></figcaption></figure>
+    <figure class="mx-figure">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/projectile/trajectory.webp" alt="Two trajectories from the same launch: with drag landing at 44.0 metres and without drag landing at 63.8 metres" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 01</b><span>Path with drag from the solver, and without drag from the exact formula. The height scale is stretched.</span></figcaption>
+    </figure>
+  </div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>The textbook formula for a thrown object ignores the air. How far off is it when drag is included?</p></div><div><h3>What was done</h3><p>The equations of motion with drag were stepped forward in time in Python, then tested against the case that has an exact answer.</p></div><div><h3>What it showed</h3><p>For this object, drag cuts the range from 63.8 m to 44.0 m. The path also stops being symmetric and falls more steeply than it rose.</p></div></div></section>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Method</div><div class="mx-spec__v">Explicit Euler time stepping</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Launch</div><div class="mx-spec__v">25 m/s at 45°</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Object</div><div class="mx-spec__v">5 kg, 0.2 m² frontal area, C<sub>D</sub> 0.4</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Python · NumPy · Matplotlib</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>31%</em></div><div class="mx-metric__l">shorter range once air drag is included</div></div><div class="mx-metric"><div class="mx-metric__v">44.0 m</div><div class="mx-metric__l">range with drag, against 63.8 m without</div></div><div class="mx-metric"><div class="mx-metric__v">0.09 m</div><div class="mx-metric__l">range error at the 0.01 s time step</div></div><div class="mx-metric"><div class="mx-metric__v">2×</div><div class="mx-metric__l">smaller error each time the step is halved</div></div></div>
+
+  <section class="mx-section" aria-labelledby="s1">
+    <div class="mx-eyebrow"><span class="mx-idx">01</span>Method</div>
+    <div class="mx-text"><h2 id="s1">Why this needs a solver</h2><div><p>Drag grows with the square of the speed and always points against the motion. That ties the horizontal and vertical directions together, so there is no simple formula for the path.</p><p>Instead, the solver works in small steps. At each one it finds the current speed, works out the drag, and updates the velocity and position.</p></div></div>
+    <div class="eqn"><span>Speed</span><div>V = √(V<sub>x</sub>² + V<sub>y</sub>²)</div><span>Acceleration, with k = ρ C<sub>D</sub> A / 2m</span><div>dV<sub>x</sub>/dt = −k V V<sub>x</sub></div><div>dV<sub>y</sub>/dt = −g − k V V<sub>y</sub></div><span>Euler step, for each position and velocity</span><div>new value = old value + Δt × rate of change</div></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s2">
+    <div class="mx-eyebrow"><span class="mx-idx">02</span>Results</div>
+    <div class="mx-text"><h2 id="s2">Shorter, lower and lopsided</h2><div><p>With drag the object reaches 12.9 m instead of 15.9 m and lands after 3.24 s instead of 3.61 s. It touches down at 18 m/s, although it left at 25 m/s.</p><p>The path is no longer a parabola. Drag keeps removing horizontal speed, so the object comes down at about 54° after leaving at 45°. At launch the drag force is already about 60% of the weight, which is why the effect is so large.</p></div></div>
+    
+  </section>
+
+  <section class="mx-section" aria-labelledby="s3">
+    <div class="mx-eyebrow"><span class="mx-idx">03</span>Verification</div>
+    <div class="mx-text"><h2 id="s3">Switching the drag off</h2><div><p>With the drag coefficient set to zero, the solver should reproduce the exact parabola. At a step of 0.05 s it flies visibly too high and lands 0.9 m too far. At 0.01 s that drops to 0.18 m.</p><p>With drag there is no exact formula, so the range was compared with a high-accuracy Runge–Kutta solution, which gives 43.94 m. Halving the step halves the error, which is the first-order behaviour the Euler method should have.</p></div></div>
+    <figure class="mx-figure ht-mid">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/projectile/no-drag-check.webp" alt="Solver points at two time steps compared with the exact drag-free parabola" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 02</b><span>Drag switched off: the exact parabola (line) against the solver at two time steps (points).</span></figcaption>
+    </figure>
+    <div class="mx-table-wrap" style="margin-top:48px"><table class="mx-table t4"><thead><tr><th>Time step</th><th>Range with drag</th><th>Error</th><th>Improvement</th></tr></thead><tbody><tr><td>0.04 s</td><td>44.29 m</td><td>0.36 m</td><td>–</td></tr><tr><td>0.02 s</td><td>44.12 m</td><td>0.18 m</td><td>2.0×</td></tr><tr><td>0.01 s (this project)</td><td>44.03 m</td><td>0.09 m</td><td>2.0×</td></tr><tr><td>0.005 s</td><td>43.98 m</td><td>0.045 m</td><td>2.0×</td></tr><tr><td>0.0025 s</td><td>43.96 m</td><td>0.023 m</td><td>2.0×</td></tr></tbody></table></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s4">
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>Limits</div>
+    <div class="mx-text"><h2 id="s4">What is left out</h2><div><p>The drag coefficient and air density are constant, and there is no wind, lift or spin. The Euler method is easy to follow but needs small steps. A Runge–Kutta method would give the same accuracy with far fewer of them.</p></div></div>
+    
+  </section>
+
+  <section class="mx-outcome" aria-label="Outcome">
+    <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
+    <div><p>A compact trajectory solver with a measured error, and a clear picture of how much the drag-free formula overestimates the range.</p></div>
+  </section>
+  <a class="mx-next" href="Project-BWB-UAV.dc.html">
+    <div class="mx-next__body">
+      <div><div class="mx-kicker" style="margin:0;">Next case study · UAV aerodynamics</div><div class="mx-next__title">Blended-Wing-Body UAV: Angle-of-Attack Sweep</div></div>
+      <span class="mx-btn mx-btn--primary" style="align-self:flex-start;">View project <span class="mx-arrow">→</span></span>
+    </div>
+    <div class="mx-next__media"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="" loading="lazy"></div>
+  </a>
+</div>
+<script>{const v=document.getElementById('htv');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const p=v.play();if(p)p.catch(()=>{})}}</script>
+</main>
+  <footer class="mx-footer">
+    <div class="wrap">
+      <div class="mx-footer__grid">
+        <div>
+          <div class="mx-footer__brand">Mushabbar.Noor</div>
+          <p>Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+          <a href="Gallery.dc.html">Gallery</a>
+          <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mx-footer__bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
