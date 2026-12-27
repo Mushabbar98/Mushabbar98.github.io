@@ -156,6 +156,18 @@ ul{ margin:0; padding:0; list-style:none; }
 .pcard h3{ font-size:1.25rem; margin:0; }
 .pcard .meta{ font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); margin-top:auto; padding-top:8px; }
 
+/* Projects page: two sections. Two or four cards sit in 2 columns; a single card runs full width. */
+.proj-sec{ scroll-margin-top:64px; }
+@media (min-width:961px){
+  .proj-sec .card-grid:has(> .pcard:nth-child(2):last-child),
+  .proj-sec .card-grid:has(> .pcard:nth-child(4):last-child){ grid-template-columns:1fr 1fr; }
+}
+@media (min-width:641px){
+  .proj-sec .card-grid:has(> .pcard:only-child){ grid-template-columns:1fr; }
+  .proj-sec .pcard:only-child{ display:grid; grid-template-columns:1.2fr 1fr; }
+  .proj-sec .pcard:only-child .thumb{ border-bottom:0; border-right:1px solid var(--line-100); }
+}
+
 /* ---------- metrics ---------- */
 .metrics{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); border:1px solid var(--line-100); background:var(--bg-100); }
 .metrics .m{ padding:24px; border-right:1px solid var(--line-100); border-bottom:1px solid var(--line-100); margin:0 -1px -1px 0; }

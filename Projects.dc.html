@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CFD and Aerospace Projects | Mushabbar Husnain Noor</title>
-<meta name="description" content="Engineering case studies: blended-wing-body UAV aerodynamics, avionics thermal qualification and scramjet combustion, with methods, tools and results.">
+<meta name="description" content="Engineering case studies: blended-wing-body UAV aerodynamics, avionics cooling and scramjet combustion, plus computational mechanics: coding and numerical methods.">
 
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mushabbar.Noor">
 <meta property="og:title" content="CFD and Aerospace Projects | Mushabbar Husnain Noor">
-<meta property="og:description" content="Engineering case studies: blended-wing-body UAV aerodynamics, avionics thermal qualification and scramjet combustion, with methods, tools and results.">
+<meta property="og:description" content="Engineering case studies: blended-wing-body UAV aerodynamics, avionics cooling and scramjet combustion, plus computational mechanics: coding and numerical methods.">
 <meta property="og:url" content="https://mushabbar98.github.io/Projects.dc.html">
 <meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -52,24 +52,20 @@
 <section class="sheet">
   <div class="wrap pagehead">
     <div class="kicker">Industrial &amp; independent projects</div>
-    <h1>Case studies in aerodynamics, aerothermal and hypersonic CFD.</h1>
+    <h1>Case studies in aerodynamics, aerothermal and computational mechanics.</h1>
     <p class="lede" style="max-width:60ch;margin-top:16px;">Each one is written the same way: the challenge, the method, the tools used, and the numbers that came out.</p>
+    <nav class="btn-row" style="margin-top:28px;" aria-label="Project sections"><a href="#engineering" class="btn">Engineering projects</a><a href="#computational-mechanics" class="btn">Computational mechanics</a></nav>
   </div>
 </section>
 
-<section class="sheet">
-  <div class="wrap section" style="padding-top:0;">
+<!-- ===== SECTION 1: ENGINEERING PROJECTS ===== -->
+<section class="sheet proj-sec" id="engineering" aria-labelledby="h-eng">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2 id="h-eng">Engineering projects</h2>
+      <p class="desc">Aircraft aerodynamics, avionics cooling and high-speed propulsion, analysed with commercial CFD tools.</p>
+    </div>
     <div class="card-grid">
-
-      <a href="Project-Flow-Lab.dc.html" class="pcard">
-        <div class="thumb"><img src="assets/img/flowlab/cylinder-wake.webp" alt="Vortex street behind a cylinder computed in the browser"></div>
-        <div class="body">
-          <div class="tags"><span class="tag">CFD</span><span class="tag">Solver development</span><span class="tag">Web app</span></div>
-          <h3>Flow Lab: CFD in the Browser</h3>
-          <p>38 interactive labs with live solvers, from 1D schemes to rarefied hypersonic flow, checked by 33 built-in benchmarks.</p>
-          <div class="meta">Independent project · Built with Claude</div>
-        </div>
-      </a>
 
       <a href="Project-BWB-UAV.dc.html" class="pcard">
         <div class="thumb"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="Pathlines over a blended-wing-body UAV coloured by velocity"></div>
@@ -108,6 +104,31 @@
           <h3>Scramjet Combustion Analysis</h3>
           <p>CFD analysis of a supersonic-combustion ramjet engine for a hypersonic suborbital vehicle, comparing constant-area and variable-area combustion chambers.</p>
           <div class="meta">AeroFlux Lab, Air University · Ansys Fluent + MATLAB</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: COMPUTATIONAL MECHANICS =====
+     To add a project, copy one whole <a class="pcard"> ... </a> block below and change
+     its link, image, tags, title and text. The layout adjusts to the number of cards. -->
+<section class="sheet proj-sec" id="computational-mechanics" aria-labelledby="h-cm">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2 id="h-cm">Computational mechanics</h2>
+      <p class="desc">Coding, numerical methods and mechanics: solvers written in code and checked against known results.</p>
+    </div>
+    <div class="card-grid">
+
+      <a href="Project-Heat-1D.dc.html" class="pcard">
+        <div class="thumb"><img src="assets/img/heat1d/card.webp" alt="Temperature along a pipe against time from a 1D heat conduction solver"></div>
+        <div class="body">
+          <div class="tags"><span class="tag">Python</span><span class="tag">Finite differences</span><span class="tag">Heat transfer</span></div>
+          <h3>1D Transient Heat Conduction Solver</h3>
+          <p>An explicit finite-difference solver for heat spreading along a pipe, with a stability check and a comparison against the exact solution.</p>
+          <div class="meta">Independent project · Python + NumPy</div>
         </div>
       </a>
 
