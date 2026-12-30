@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <title>1D Transient Heat Conduction Solver in Python — Mushabbar Husnain Noor</title>
-<meta name="description" content="A 1D transient heat conduction solver written in Python with an explicit finite-difference scheme, with a stability check and comparison against the exact solution.">
+<meta name="description" content="A 1D transient heat conduction solver written in Python with an explicit finite-difference scheme, with stability analysis and verification against the analytical solution.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,13 +19,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mushabbar.Noor">
 <meta property="og:title" content="1D Transient Heat Conduction Solver in Python — Mushabbar Husnain Noor">
-<meta property="og:description" content="A 1D transient heat conduction solver written in Python with an explicit finite-difference scheme, with a stability check and comparison against the exact solution.">
+<meta property="og:description" content="A 1D transient heat conduction solver written in Python with an explicit finite-difference scheme, with stability analysis and verification against the analytical solution.">
 <meta property="og:url" content="https://mushabbar98.github.io/Project-Heat-1D.dc.html">
 <meta property="og:image" content="https://mushabbar98.github.io/assets/img/heat1d/share-heat-1d.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "1D Transient Heat Conduction Solver in Python", "description": "A 1D transient heat conduction solver written in Python with an explicit finite-difference scheme, with a stability check and comparison against the exact solution.", "url": "https://mushabbar98.github.io/Project-Heat-1D.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/heat1d/heat-map.webp"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "1D Transient Heat Conduction Solver in Python", "description": "A 1D transient heat conduction solver written in Python with an explicit finite-difference scheme, with stability analysis and verification against the analytical solution.", "url": "https://mushabbar98.github.io/Project-Heat-1D.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/heat1d/heat-map.webp"}]}</script>
 <style>.eqn{margin:0 0 48px;padding:24px;border:1px solid var(--line-100);background:var(--bg-100);font-family:var(--font-mono);font-size:clamp(13px,1.6vw,17px);line-height:2.1;color:var(--ink);overflow-x:auto}.eqn span{display:block;font-size:12px;line-height:1.6;color:var(--ink-faint)}.eqn span+*{margin-bottom:12px}.eqn div{white-space:nowrap}.mx-table.t4 th,.mx-table.t4 td{white-space:normal}</style>
 </head>
 <body>
@@ -58,58 +58,58 @@
       <h1>1D Transient Heat Conduction Solver</h1>
     </div>
     <div>
-      <p class="mx-lede">A Python solver that follows heat as it spreads along a pipe held hot at one end and cold at the other.</p>
+      <p class="mx-lede">An explicit finite-difference solver for transient heat conduction along a pipe with fixed temperatures at both ends.</p>
       <div class="mx-tags"><span class="mx-tag">Python</span><span class="mx-tag">Finite differences</span><span class="mx-tag">Heat transfer</span><span class="mx-tag">Verification</span></div>
     </div>
   </section>
   <div class="mx-hero-fig"><figure class="mx-figure">
-      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/heat1d/heat-map.webp" alt="Temperature along the pipe against time, with contour lines from 25 to 200 moving away from the hot end" width="1800" height="1008" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
-      <figcaption><b>FIG. 01</b><span>Temperature over the whole run. Each white line follows one temperature as it moves away from the hot end at position 0.</span></figcaption>
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/heat1d/heat-map.webp" alt="Temperature along the pipe against time, with contour lines from 25 to 200 moving away from the heated end" width="1800" height="1008" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 01</b><span>Space-time temperature field. White isotherms show the propagation of the thermal front from the heated boundary at x = 0.</span></figcaption>
     </figure></div>
-  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>A pipe starts at 0. One end is suddenly held at 250 and the other at 5. How does the temperature change along it over time?</p></div><div><h3>What was done</h3><p>The heat equation was written in finite-difference form and stepped forward in time in Python, with a stability check before the run.</p></div><div><h3>What it showed</h3><p>The heat front moves quickly at first, then slows. At the final time the result is within 0.07 of the exact solution everywhere.</p></div></div></section>
-  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Method</div><div class="mx-spec__v">Explicit finite differences (FTCS)</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Grid</div><div class="mx-spec__v">50 points, 500 time levels</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Boundaries</div><div class="mx-spec__v">Fixed at 250 and 5</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Python · NumPy · Matplotlib</div></div></div>
-  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>0.07</em></div><div class="mx-metric__l">largest error at the final time, on a 245 temperature difference</div></div><div class="mx-metric"><div class="mx-metric__v">0.48</div><div class="mx-metric__l">diffusion number r, below the 0.5 limit</div></div><div class="mx-metric"><div class="mx-metric__v">4×</div><div class="mx-metric__l">smaller error each time the grid spacing is halved</div></div><div class="mx-metric"><div class="mx-metric__v">49.9</div><div class="mx-metric__l">time units simulated in steps of 0.1</div></div></div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">Summary</h2><div class="mx-brief__grid"><div><h3>Problem</h3><p>Determine the transient temperature distribution along a pipe, initially at 0, following a step change in boundary temperature to 250 at one end and 5 at the other.</p></div><div><h3>Method</h3><p>The one-dimensional heat equation was discretized with an explicit FTCS scheme and integrated in time in Python, with the stability criterion evaluated before the solution.</p></div><div><h3>Key findings</h3><p>The thermal front decelerates as the temperature gradient decreases. The maximum error relative to the analytical solution at the final time is 0.07.</p></div></div></section>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Method</div><div class="mx-spec__v">Explicit finite differences (FTCS)</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Grid</div><div class="mx-spec__v">50 points, 500 time levels</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Boundaries</div><div class="mx-spec__v">Dirichlet, 250 and 5</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Python · NumPy · Matplotlib</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>0.07</em></div><div class="mx-metric__l">maximum error at the final time, for a boundary temperature difference of 245</div></div><div class="mx-metric"><div class="mx-metric__v">0.48</div><div class="mx-metric__l">diffusion number r, below the 0.5 limit</div></div><div class="mx-metric"><div class="mx-metric__v">4×</div><div class="mx-metric__l">error reduction per halving of grid spacing</div></div><div class="mx-metric"><div class="mx-metric__v">49.9</div><div class="mx-metric__l">time units simulated, with a time step of 0.1</div></div></div>
 
   <section class="mx-section" aria-labelledby="s1">
     <div class="mx-eyebrow"><span class="mx-idx">01</span>Method</div>
-    <div class="mx-text"><h2 id="s1">From the heat equation to an update rule</h2><div><p>The pipe is 50 units long with a thermal diffusivity of 5, in any consistent set of units. Heat moves along the length only.</p><p>A forward difference in time and a central difference in space turn the equation into one line of arithmetic. Each new temperature depends only on the point itself and its two neighbours at the previous step.</p></div></div>
-    <div class="eqn"><span>Heat equation</span><div>∂T/∂t = α ∂²T/∂x²</div><span>Update for every interior point i</span><div>T<sub>i</sub><sup>n+1</sup> = T<sub>i</sub><sup>n</sup> + r (T<sub>i+1</sub><sup>n</sup> − 2T<sub>i</sub><sup>n</sup> + T<sub>i−1</sub><sup>n</sup>)</div><span>Diffusion number</span><div>r = α Δt / Δx²</div></div>
+    <div class="mx-text"><h2 id="s1">Governing equation and discretization</h2><div><p>The pipe is 50 units long with a thermal diffusivity of 5, in any consistent set of units. Conduction is assumed to be one-dimensional along the length.</p><p>A forward difference in time and a central difference in space give an explicit update, in which each nodal temperature depends only on its own value and those of its two neighbours at the previous time level.</p></div></div>
+    <div class="eqn"><span>Heat equation</span><div>∂T/∂t = α ∂²T/∂x²</div><span>Explicit update at interior node i</span><div>T<sub>i</sub><sup>n+1</sup> = T<sub>i</sub><sup>n</sup> + r (T<sub>i+1</sub><sup>n</sup> − 2T<sub>i</sub><sup>n</sup> + T<sub>i−1</sub><sup>n</sup>)</div><span>Diffusion number</span><div>r = α Δt / Δx²</div></div>
   </section>
 
   <section class="mx-section" aria-labelledby="s2">
     <div class="mx-eyebrow"><span class="mx-idx">02</span>Stability</div>
-    <div class="mx-text"><h2 id="s2">Why the time step is 0.1</h2><div><p>This scheme is simple, but it only works when r is 0.5 or less. Above that, small errors grow at every step until the answer is meaningless.</p><p>With this grid the limit is a time step of 0.104. The project uses 0.1, which gives r = 0.48. Raising the step to just 0.11 makes the same run blow up to values near 10<sup>20</sup>.</p></div></div>
+    <div class="mx-text"><h2 id="s2">Stability criterion and time-step selection</h2><div><p>The FTCS scheme is conditionally stable and requires r ≤ 0.5. Above this limit, numerical errors are amplified at each time step and the solution diverges.</p><p>For this grid the maximum stable time step is 0.104. A time step of 0.1 was selected, giving r = 0.48. Increasing it to 0.11 causes the solution to diverge, reaching values near 10<sup>20</sup>.</p></div></div>
     
   </section>
 
   <section class="mx-section" aria-labelledby="s3">
     <div class="mx-eyebrow"><span class="mx-idx">03</span>Results</div>
-    <div class="mx-text"><h2 id="s3">Fast at first, then slower</h2><div><p>The first curves are steep because all the heat is close to the hot end. As the slope flattens, less heat flows and the front slows down.</p><p>By the end of the run the middle of the pipe has reached about 67. The final steady state is a straight line from 250 to 5, which would put the middle at 127.5, so the pipe is still warming up.</p></div></div>
+    <div class="mx-text"><h2 id="s3">Transient temperature response</h2><div><p>Early profiles show steep gradients near the heated boundary. As the gradient decreases, the conductive heat flux falls and the thermal front decelerates.</p><p>At the final time the midpoint temperature is approximately 67. The steady-state solution is linear between 250 and 5, with a midpoint value of 127.5, so the solution remains in the transient regime.</p></div></div>
     <figure class="mx-figure">
       <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/heat1d/profiles.webp" alt="Temperature profiles along the pipe at 50 times, from a steep early curve to a smooth late curve" width="1800" height="1008" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
-      <figcaption><b>FIG. 02</b><span>Temperature along the pipe, one curve for every 1.0 of time.</span></figcaption>
+      <figcaption><b>FIG. 02</b><span>Temperature profiles along the pipe at intervals of 1.0 time unit.</span></figcaption>
     </figure>
   </section>
 
   <section class="mx-section" aria-labelledby="s4">
     <div class="mx-eyebrow"><span class="mx-idx">04</span>Verification</div>
-    <div class="mx-text"><h2 id="s4">Checked against the exact solution</h2><div><p>This problem has an exact answer in the form of a Fourier series, so the solver can be tested directly. The largest difference is 0.65 at time 5 and 0.07 at time 49.9.</p><p>The match is weakest at the very start. At time 1 the error reaches 4.0 near the hot end, where the sudden jump in temperature is squeezed between a few grid points.</p><p>Halving the grid spacing at the same r cuts the error by about four, which is the second-order behaviour the method should have.</p></div></div>
+    <div class="mx-text"><h2 id="s4">Comparison with the analytical solution</h2><div><p>The problem has an analytical Fourier-series solution, which allows direct verification of the solver. The maximum error is 0.65 at time 5 and 0.07 at time 49.9.</p><p>Error is highest at early times. At time 1 it reaches 4.0 near the heated boundary, where the steep initial gradient is resolved by only a few grid points.</p><p>Halving the grid spacing at constant r reduces the error by a factor of approximately four, consistent with the second-order spatial accuracy of the scheme.</p></div></div>
     <figure class="mx-figure">
-      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 03"><img src="assets/img/heat1d/exact-check.webp" alt="Solver points lying on the exact solution curves at five times" width="1800" height="1008" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
-      <figcaption><b>FIG. 03</b><span>Solver (points) against the exact solution (lines) at five times.</span></figcaption>
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 03"><img src="assets/img/heat1d/exact-check.webp" alt="Solver points lying on the analytical solution curves at five times" width="1800" height="1008" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 03</b><span>Numerical solution (points) and analytical solution (lines) at five times.</span></figcaption>
     </figure>
-    <div class="mx-table-wrap" style="margin-top:48px"><table class="mx-table t4"><thead><tr><th>Grid points</th><th>Spacing</th><th>Largest error at t = 49.9</th><th>Improvement</th></tr></thead><tbody><tr><td>13</td><td>4.17</td><td>1.163</td><td>–</td></tr><tr><td>25</td><td>2.08</td><td>0.278</td><td>4.2×</td></tr><tr><td>50 (this project)</td><td>1.02</td><td>0.067</td><td>4.2×</td></tr><tr><td>99</td><td>0.51</td><td>0.0167</td><td>4.0×</td></tr><tr><td>197</td><td>0.26</td><td>0.0042</td><td>4.0×</td></tr></tbody></table></div>
+    <div class="mx-table-wrap" style="margin-top:48px"><table class="mx-table t4"><thead><tr><th>Grid points</th><th>Spacing</th><th>Maximum error at t = 49.9</th><th>Error ratio</th></tr></thead><tbody><tr><td>13</td><td>4.17</td><td>1.163</td><td>–</td></tr><tr><td>25</td><td>2.08</td><td>0.278</td><td>4.2×</td></tr><tr><td>50 (present study)</td><td>1.02</td><td>0.067</td><td>4.2×</td></tr><tr><td>99</td><td>0.51</td><td>0.0167</td><td>4.0×</td></tr><tr><td>197</td><td>0.26</td><td>0.0042</td><td>4.0×</td></tr></tbody></table></div>
   </section>
 
   <section class="mx-section" aria-labelledby="s5">
-    <div class="mx-eyebrow"><span class="mx-idx">05</span>Limits</div>
-    <div class="mx-text"><h2 id="s5">What is left out</h2><div><p>The model has constant material properties, no heat loss from the pipe surface and no fluid flowing inside. The explicit scheme also becomes slow on fine grids, because halving the spacing needs a time step four times smaller.</p></div></div>
+    <div class="mx-eyebrow"><span class="mx-idx">05</span>Limitations</div>
+    <div class="mx-text"><h2 id="s5">Assumptions and limitations</h2><div><p>The model assumes constant material properties, an adiabatic lateral surface and no internal flow. The explicit scheme becomes computationally expensive on fine grids, since halving the spacing requires a fourfold reduction in time step.</p></div></div>
     
   </section>
 
   <section class="mx-outcome" aria-label="Outcome">
     <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
-    <div><p>A short, readable heat conduction solver with a known stability limit and an error measured against the exact answer.</p></div>
+    <div><p>A verified one-dimensional transient conduction solver with a defined stability limit and quantified error against the analytical solution.</p></div>
   </section>
   <a class="mx-next" href="Project-Heat-2D.dc.html">
     <div class="mx-next__body">
