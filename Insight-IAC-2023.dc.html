@@ -56,7 +56,7 @@
   <div class="wrap pagehead">
     <div class="kicker">Conference notes · Space · 4 min read</div>
     <h1>IAC 2023 in Baku: Notes from the 74th International Astronautical Congress</h1>
-    <p class="lede" style="max-width:62ch;margin-top:16px;">In October 2023 I was one of a group of selected students from Pakistan taken on a sponsored visit to Baku, Azerbaijan, for the International Astronautical Congress. This article presents photographs from the exhibition and main stage, with notes on the relevance of the hardware to CFD and thermal analysis.</p>
+    <p class="lede" style="max-width:62ch;margin-top:16px;">In October 2023 I was one of a group of selected students from Pakistan taken on a sponsored visit to Baku, Azerbaijan, for the International Astronautical Congress. These are my photos from the exhibition floor and the main stage, with notes on how the hardware connects to CFD and thermal work.</p>
   </div>
 </section>
 <section class="sheet">
@@ -67,7 +67,7 @@
     </figure>
     <div class="prose">
       <p>The International Astronautical Congress (IAC) is organised every year by the International Astronautical Federation (IAF). The 74th edition ran from 2 to 6 October 2023 at the Baku Convention Center, hosted by Azercosmos, Azerbaijan's space agency. It brings agencies, launch companies, universities and start-ups together for technical sessions, plenaries and a large exhibition.</p>
-      
+      <p>I attended as part of a sponsored visit for selected students from Pakistan.</p>
       <div class="iac-pair">
       <figure class="figure" style="margin:32px 0;">
         <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-entrance.webp" alt="Attendees walking under the Welcome to IAC 2023 arch outside the Baku Convention Center" loading="lazy"></div>
@@ -78,9 +78,9 @@
         <figcaption>At the NASA stand in the exhibition hall.</figcaption>
       </figure>
       </div>
-      <h2>Exhibition: propulsion and lunar hardware</h2>
-      <p>LandSpace exhibited its <strong>TQ-12 liquid-oxygen/methane engine</strong>, shown as a 1:1 model. Methalox propulsion is increasingly adopted across the launch industry because methane burns cleaner than kerosene and suits reusable engines. A few months earlier, LandSpace's Zhuque-2 had become the first methane-fuelled rocket to reach orbit.</p>
-      <p>The full-scale model shows components that a CFD domain normally omits: the turbopump and its exhaust duct, the manifolds feeding the injector, the regeneratively cooled throat and the large nozzle extension. Each bend and flange introduces pressure losses, thermal gradients and vibration modes that require analysis, which illustrates the geometric simplification behind most simulation models.</p>
+      <h2>The exhibition floor: hardware you can walk around</h2>
+      <p>Reading a paper about an engine and standing next to a full-size one are different experiences. LandSpace brought its <strong>TQ-12 liquid-oxygen/methane engine</strong>, shown as a 1:1 model. Methalox is where much of the launch industry is heading, because methane burns cleaner than kerosene and suits reusable engines. A few months earlier, LandSpace's Zhuque-2 had become the first methane-fuelled rocket to reach orbit.</p>
+      <p>Up close you see what a CFD model normally hides: the turbopump and its exhaust duct, the manifolds feeding the injector, the regeneratively cooled throat and the large nozzle extension. Every pipe bend and flange in that picture is a pressure drop, a thermal gradient and a vibration mode that someone had to analyse. It is a good reminder that clean contour plots come from very messy geometry.</p>
       <figure class="figure" style="margin:32px 0;">
         <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-tq12-engine.webp" alt="Full-size model of the LandSpace TQ-12 liquid oxygen methane rocket engine" loading="lazy"></div>
         <figcaption>LandSpace TQ-12 LOX/methane engine model (1:1). Turbopump exhaust on the left, regeneratively cooled chamber and nozzle extension on the right.</figcaption>
@@ -96,21 +96,21 @@
         <figcaption>ispace stand: Series 1 (2.5 m) and Series 2 (3.3 m) lunar landers.</figcaption>
       </figure>
       </div>
-      <h2>Main stage: engineering and policy</h2>
+      <h2>The main stage: space as an engineering and policy problem</h2>
       <p>The panel pictured at the top, from the IAF Global Networking Forum, was titled "Space, Spectrum, and Sustainability: Pillars for Connecting People on Earth". The speakers listed on screen came from Amazon, UNOOSA, ESA's space debris office and the ITU. Orbital debris and spectrum sharing are policy questions, but they also shape how a satellite is designed, flown and disposed of.</p>
-      <p>The sponsor list reflects the diversity of the sector: space agencies sit beside SpaceX, Airbus, Boeing, Northrop Grumman, Lockheed Martin, Amazon's Project Kuiper and younger companies such as ispace, Astroscale and Vast.</p>
+      <p>The sponsor wall shows how mixed the industry has become: space agencies sit beside SpaceX, Airbus, Boeing, Northrop Grumman, Lockheed Martin, Amazon's Project Kuiper and younger companies such as ispace, Astroscale and Vast.</p>
       <figure class="figure" style="margin:32px 0;">
         <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-sponsors.webp" alt="IAC 2023 sponsors and partners screen above the main staircase in the Baku Convention Center" loading="lazy"></div>
         <figcaption>The sponsor and partner wall above the main staircase.</figcaption>
       </figure>
-      <h2>Relevance to CFD and thermal analysis</h2>
+      <h2>Where this meets CFD and thermal analysis</h2>
       <ul>
-        <li><strong>Thermal and flow problems are coupled.</strong> Regeneratively cooled nozzles, re-entry heating and avionics bays on launchers are all conjugate heat-transfer problems, the same class of problem as my AeroFlux avionics studies, with more severe boundary conditions.</li>
-        <li><strong>System components define the boundary conditions.</strong> Pumps, ducts, manifolds and mounts set the boundary conditions that a nozzle or chamber simulation takes as given.</li>
-        <li><strong>Large design spaces require surrogate models.</strong> Response-surface and reduced-order models, which I use for flight-envelope thermal qualification, suit launch and re-entry problems for the same reason: the number of operating conditions is too large for individual simulation.</li>
+        <li><strong>Thermal and flow problems don't stay separate.</strong> Regeneratively cooled nozzles, re-entry heating and avionics bays on launchers are all conjugate heat-transfer problems, the same class of problem as my AeroFlux avionics studies, just with harsher boundary conditions.</li>
+        <li><strong>The flow path is only part of the engine.</strong> Pumps, ducts, manifolds and mounts set the boundary conditions that a nozzle or chamber simulation takes as given.</li>
+        <li><strong>Large design spaces need fast models.</strong> Response-surface and reduced-order models, which I use for flight-envelope thermal qualification, suit launch and re-entry problems for the same reason: too many conditions to solve one by one.</li>
       </ul>
-      <h2>Baku</h2>
-      <p>Zaha Hadid's Heydar Aliyev Center looks like a single continuous surface folded into a building, a geometry comparable to the highly curved surfaces encountered in CFD meshing.</p>
+      <h2>Baku itself</h2>
+      <p>Zaha Hadid's Heydar Aliyev Center looks like a single continuous surface folded into a building, a familiar kind of shape for anyone who meshes curved surfaces.</p>
       <div class="iac-pair">
       <figure class="figure" style="margin:32px 0;">
         <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge photo"><img src="assets/img/iac/iac-heydar-aliyev.webp" alt="Heydar Aliyev Center in Baku with its flowing white curved facade" loading="lazy"></div>

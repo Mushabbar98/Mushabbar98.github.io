@@ -58,52 +58,52 @@
       <h1>Projectile Motion with Air Drag</h1>
     </div>
     <div>
-      <p class="mx-lede">A time-marching solver for projectile motion with quadratic aerodynamic drag, quantifying the effect of drag on trajectory and range.</p>
+      <p class="mx-lede">A Python solver that follows a thrown object through the air, and shows how much drag changes its path.</p>
       <div class="mx-tags"><span class="mx-tag">Python</span><span class="mx-tag">Euler method</span><span class="mx-tag">Dynamics</span><span class="mx-tag">Animation</span></div>
     </div>
   </section>
   <div class="mx-figs mx-figs--2-auto">
-    <figure class="mx-figure"><video class="ht-video" id="htv" src="assets/video/projectile.mp4" poster="assets/img/projectile/poster.webp" muted loop playsinline controls preload="metadata" aria-label="Animation of a projectile launched at 45 degrees, with and without air drag, above a plot of speed against time"></video><figcaption><b>VIDEO</b><span>Trajectories with and without drag for identical launch conditions, at half speed. The lower plot shows speed against time.</span></figcaption></figure>
+    <figure class="mx-figure"><video class="ht-video" id="htv" src="assets/video/projectile.mp4" poster="assets/img/projectile/poster.webp" muted loop playsinline controls preload="metadata" aria-label="Animation of an object thrown at 45 degrees, with and without air drag, above a plot of speed against time"></video><figcaption><b>VIDEO</b><span>The same launch with and without drag, at half speed. The lower plot shows how fast each one is moving.</span></figcaption></figure>
     <figure class="mx-figure">
       <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/projectile/trajectory.webp" alt="Two trajectories from the same launch: with drag landing at 44.0 metres and without drag landing at 63.8 metres" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
-      <figcaption><b>FIG. 01</b><span>Numerical trajectory with drag and analytical trajectory without drag. The vertical axis is exaggerated.</span></figcaption>
+      <figcaption><b>FIG. 01</b><span>Path with drag from the solver, and without drag from the exact formula. The height scale is stretched.</span></figcaption>
     </figure>
   </div>
-  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">Summary</h2><div class="mx-brief__grid"><div><h3>Problem</h3><p>The analytical projectile solution neglects aerodynamic drag. The study quantifies the resulting error in trajectory and range.</p></div><div><h3>Method</h3><p>The equations of motion with quadratic drag were integrated with the explicit Euler method in Python and verified against the analytical drag-free solution.</p></div><div><h3>Key findings</h3><p>For the case studied, drag reduces the range from 63.8 m to 44.0 m. The trajectory becomes asymmetric, with a descent angle steeper than the launch angle.</p></div></div></section>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>The textbook formula for a thrown object ignores the air. How far off is it when drag is included?</p></div><div><h3>What was done</h3><p>The equations of motion with drag were stepped forward in time in Python, then tested against the case that has an exact answer.</p></div><div><h3>What it showed</h3><p>For this object, drag cuts the range from 63.8 m to 44.0 m. The path also stops being symmetric and falls more steeply than it rose.</p></div></div></section>
   <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Method</div><div class="mx-spec__v">Explicit Euler time stepping</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Launch</div><div class="mx-spec__v">25 m/s at 45°</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Object</div><div class="mx-spec__v">5 kg, 0.2 m² frontal area, C<sub>D</sub> 0.4</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Python · NumPy · Matplotlib</div></div></div>
-  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>31%</em></div><div class="mx-metric__l">reduction in range due to aerodynamic drag</div></div><div class="mx-metric"><div class="mx-metric__v">44.0 m</div><div class="mx-metric__l">range with drag, against 63.8 m without</div></div><div class="mx-metric"><div class="mx-metric__v">0.09 m</div><div class="mx-metric__l">range error at the 0.01 s time step</div></div><div class="mx-metric"><div class="mx-metric__v">2×</div><div class="mx-metric__l">error reduction per halving of time step</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>31%</em></div><div class="mx-metric__l">shorter range once air drag is included</div></div><div class="mx-metric"><div class="mx-metric__v">44.0 m</div><div class="mx-metric__l">range with drag, against 63.8 m without</div></div><div class="mx-metric"><div class="mx-metric__v">0.09 m</div><div class="mx-metric__l">range error at the 0.01 s time step</div></div><div class="mx-metric"><div class="mx-metric__v">2×</div><div class="mx-metric__l">smaller error each time the step is halved</div></div></div>
 
   <section class="mx-section" aria-labelledby="s1">
     <div class="mx-eyebrow"><span class="mx-idx">01</span>Method</div>
-    <div class="mx-text"><h2 id="s1">Equations of motion and numerical integration</h2><div><p>Drag scales with the square of speed and acts opposite to the velocity vector. This couples the horizontal and vertical equations of motion, for which no simple closed-form trajectory is available.</p><p>The equations are therefore integrated numerically. At each time step the solver evaluates the speed and drag acceleration, then updates velocity and position.</p></div></div>
+    <div class="mx-text"><h2 id="s1">Why this needs a solver</h2><div><p>Drag grows with the square of the speed and always points against the motion. That ties the horizontal and vertical directions together, so there is no simple formula for the path.</p><p>Instead, the solver works in small steps. At each one it finds the current speed, works out the drag, and updates the velocity and position.</p></div></div>
     <div class="eqn"><span>Speed</span><div>V = √(V<sub>x</sub>² + V<sub>y</sub>²)</div><span>Acceleration, with k = ρ C<sub>D</sub> A / 2m</span><div>dV<sub>x</sub>/dt = −k V V<sub>x</sub></div><div>dV<sub>y</sub>/dt = −g − k V V<sub>y</sub></div><span>Euler step, for each position and velocity</span><div>new value = old value + Δt × rate of change</div></div>
   </section>
 
   <section class="mx-section" aria-labelledby="s2">
     <div class="mx-eyebrow"><span class="mx-idx">02</span>Results</div>
-    <div class="mx-text"><h2 id="s2">Effect of drag on the trajectory</h2><div><p>Drag reduces the maximum height from 15.9 m to 12.9 m and the flight time from 3.61 s to 3.24 s. Impact speed is 18 m/s, compared with a launch speed of 25 m/s.</p><p>The trajectory is no longer parabolic. Continuous loss of horizontal velocity gives a descent angle of approximately 54° for a 45° launch. The effect is significant because the drag force at launch is approximately 60% of the weight.</p></div></div>
+    <div class="mx-text"><h2 id="s2">Shorter, lower and lopsided</h2><div><p>With drag the object reaches 12.9 m instead of 15.9 m and lands after 3.24 s instead of 3.61 s. It touches down at 18 m/s, although it left at 25 m/s.</p><p>The path is no longer a parabola. Drag keeps removing horizontal speed, so the object comes down at about 54° after leaving at 45°. At launch the drag force is already about 60% of the weight, which is why the effect is so large.</p></div></div>
     
   </section>
 
   <section class="mx-section" aria-labelledby="s3">
     <div class="mx-eyebrow"><span class="mx-idx">03</span>Verification</div>
-    <div class="mx-text"><h2 id="s3">Verification and time-step convergence</h2><div><p>With the drag coefficient set to zero, the solver should recover the analytical parabola. A time step of 0.05 s overpredicts the maximum height and gives a range error of 0.9 m, which falls to 0.18 m at 0.01 s.</p><p>For the case with drag, the range was compared with a high-accuracy Runge–Kutta reference solution of 43.94 m. Halving the time step halves the error, consistent with the first-order accuracy of the Euler method.</p></div></div>
+    <div class="mx-text"><h2 id="s3">Switching the drag off</h2><div><p>With the drag coefficient set to zero, the solver should reproduce the exact parabola. At a step of 0.05 s it flies visibly too high and lands 0.9 m too far. At 0.01 s that drops to 0.18 m.</p><p>With drag there is no exact formula, so the range was compared with a high-accuracy Runge–Kutta solution, which gives 43.94 m. Halving the step halves the error, which is the first-order behaviour the Euler method should have.</p></div></div>
     <figure class="mx-figure ht-mid">
-      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/projectile/no-drag-check.webp" alt="Solver points at two time steps compared with the analytical drag-free parabola" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
-      <figcaption><b>FIG. 02</b><span>Drag-free verification case: analytical parabola (line) and numerical solution at two time steps (points).</span></figcaption>
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/projectile/no-drag-check.webp" alt="Solver points at two time steps compared with the exact drag-free parabola" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 02</b><span>Drag switched off: the exact parabola (line) against the solver at two time steps (points).</span></figcaption>
     </figure>
-    <div class="mx-table-wrap" style="margin-top:48px"><table class="mx-table t4"><thead><tr><th>Time step</th><th>Range with drag</th><th>Error</th><th>Error ratio</th></tr></thead><tbody><tr><td>0.04 s</td><td>44.29 m</td><td>0.36 m</td><td>–</td></tr><tr><td>0.02 s</td><td>44.12 m</td><td>0.18 m</td><td>2.0×</td></tr><tr><td>0.01 s (present study)</td><td>44.03 m</td><td>0.09 m</td><td>2.0×</td></tr><tr><td>0.005 s</td><td>43.98 m</td><td>0.045 m</td><td>2.0×</td></tr><tr><td>0.0025 s</td><td>43.96 m</td><td>0.023 m</td><td>2.0×</td></tr></tbody></table></div>
+    <div class="mx-table-wrap" style="margin-top:48px"><table class="mx-table t4"><thead><tr><th>Time step</th><th>Range with drag</th><th>Error</th><th>Improvement</th></tr></thead><tbody><tr><td>0.04 s</td><td>44.29 m</td><td>0.36 m</td><td>–</td></tr><tr><td>0.02 s</td><td>44.12 m</td><td>0.18 m</td><td>2.0×</td></tr><tr><td>0.01 s (this project)</td><td>44.03 m</td><td>0.09 m</td><td>2.0×</td></tr><tr><td>0.005 s</td><td>43.98 m</td><td>0.045 m</td><td>2.0×</td></tr><tr><td>0.0025 s</td><td>43.96 m</td><td>0.023 m</td><td>2.0×</td></tr></tbody></table></div>
   </section>
 
   <section class="mx-section" aria-labelledby="s4">
-    <div class="mx-eyebrow"><span class="mx-idx">04</span>Limitations</div>
-    <div class="mx-text"><h2 id="s4">Assumptions and limitations</h2><div><p>The model assumes constant drag coefficient and air density, and neglects wind, lift and spin. The explicit Euler method requires small time steps; a higher-order Runge–Kutta method would achieve comparable accuracy with substantially fewer.</p></div></div>
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>Limits</div>
+    <div class="mx-text"><h2 id="s4">What is left out</h2><div><p>The drag coefficient and air density are constant, and there is no wind, lift or spin. The Euler method is easy to follow but needs small steps. A Runge–Kutta method would give the same accuracy with far fewer of them.</p></div></div>
     
   </section>
 
   <section class="mx-outcome" aria-label="Outcome">
     <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
-    <div><p>A verified trajectory solver with quantified time-step error, showing the extent to which the drag-free solution overestimates range.</p></div>
+    <div><p>A compact trajectory solver with a measured error, and a clear picture of how much the drag-free formula overestimates the range.</p></div>
   </section>
   <a class="mx-next" href="Project-BWB-UAV.dc.html">
     <div class="mx-next__body">

@@ -59,7 +59,7 @@
       <h1>Blended-Wing-Body UAV: Angle-of-Attack Sweep</h1>
     </div>
     <div>
-      <p class="mx-lede">A full aerodynamic characterisation of a 1.6 m tailless blended-wing-body UAV in Ansys Fluent: eleven angles of attack from −4° to 15°, reduced to lift, drag, aerodynamic efficiency and longitudinal static stability characteristics.</p>
+      <p class="mx-lede">A full aerodynamic characterisation of a 1.6 m tailless blended-wing-body UAV in Ansys Fluent: eleven angles of attack from −4° to 15°, reduced to lift, drag, efficiency and pitch-stability numbers a designer can act on.</p>
       <div class="mx-tags"><span class="mx-tag">CFD</span><span class="mx-tag">UAV</span><span class="mx-tag">Stability</span><span class="mx-tag">Aircraft design</span></div>
     </div>
   </section>
@@ -69,39 +69,39 @@
           <figcaption><b>FIG. 01</b><span>Pathlines over the upper surface, coloured by velocity magnitude (0–55 m/s).</span></figcaption>
         </figure>
   </div>
-  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">Summary</h2><div class="mx-brief__grid"><div><h3>Problem</h3><p>In a tailless configuration, the lifting surface must also provide longitudinal stability and trim, which couples the lift, drag and pitching-moment requirements.</p></div><div><h3>Method</h3><p>Ansys Fluent simulations at 50 m/s for eleven angles of attack from −4° to 15°, reduced to aerodynamic coefficients.</p></div><div><h3>Key findings</h3><p>Maximum L/D of 17.9 occurs at α = 6°, with a static margin of 11% MAC. The negative zero-lift pitching moment prevents trim at positive lift without reflex, washout or elevon deflection.</p></div></div></section>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">In 20 seconds</h2><div class="mx-brief__grid"><div><h3>The problem</h3><p>This aircraft has no tail. One wing has to lift it and keep it steady at the same time.</p></div><div><h3>What was done</h3><p>Air was simulated flowing over it at 180 km/h, with the nose at eleven different angles from slightly down to steeply up.</p></div><div><h3>What it showed</h3><p>It flies most efficiently at 6° nose-up and is naturally stable. But its nose wants to drop, so the shape needs a small change before it can fly balanced.</p></div></div></section>
   <section class="mx-try" id="try" aria-labelledby="try-h">
-    <div class="mx-try__head"><h2 id="try-h">Interactive angle-of-attack sweep</h2><p>Adjust the angle of attack to examine the variation in lift, drag and L/D. Values are taken from the CFD results reported on this page.</p></div>
+    <div class="mx-try__head"><h2 id="try-h">Tilt the wing</h2><p>Drag the slider and watch lift and drag change. The numbers come from the simulation results on this page.</p></div>
     <div class="mx-try__body">
       <div class="mx-try__scene">
-        <svg viewBox="0 20 720 380" role="img" aria-labelledby="try-svg"><title id="try-svg">Side-view schematic of a wing section at varying angle of attack, with lift and drag vectors</title>
+        <svg viewBox="0 20 720 380" role="img" aria-labelledby="try-svg"><title id="try-svg">Side view of a wing tilting in the airflow, with arrows for lift and drag</title>
           <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="context-stroke"/></marker></defs>
           <g class="t-air"><path d="M24,170 H104"/><path d="M24,240 H104"/><path d="M24,310 H104"/></g>
-          <text x="24" y="352" class="t-lab">V∞ = 50 m/s</text>
+          <text x="24" y="352" class="t-lab">Air, 50 m/s</text>
           <path d="M150,240 H690" class="t-hor"/>
           <g id="t-wing" transform="translate(420 240) rotate(6) scale(1.35)"><path d="M-190,6 C-186,-10 -150,-27 -88,-31 C-20,-35 80,-20 190,4 C110,10 20,17 -70,18 C-140,18 -188,16 -190,6 Z" class="t-body"/><path d="M-190,6 H190" class="t-chord"/></g>
           <path id="t-lift" class="t-lift" marker-end="url(#ah)" d="M395,240 V140"/>
           <path id="t-drag" class="t-drag" marker-end="url(#ah)" d="M395,240 H380"/>
           <text class="t-lab t-lab--lift" x="24" y="58">Lift</text>
-          <text class="t-lab t-lab--drag" x="24" y="88">Drag (scaled 5×)</text>
+          <text class="t-lab t-lab--drag" x="24" y="88">Drag, drawn 5× larger</text>
         </svg>
       </div>
       <div class="mx-try__panel">
-        <label for="t-a">Angle of attack α <output id="t-ao" for="t-a">6°</output></label>
+        <label for="t-a">Nose angle <output id="t-ao" for="t-a">6°</output></label>
         <input type="range" id="t-a" min="-4" max="15" step="0.5" value="6">
-        <div class="mx-try__set"><button type="button" data-a="0">α = 0°</button><button type="button" data-a="6">Maximum L/D</button><button type="button" data-a="15">Upper limit, 15°</button></div>
-        <dl><div><dt>Lift</dt><dd id="t-l">369 N</dd></div><div><dt>Drag</dt><dd id="t-d">20.6 N</dd></div><div><dt>Lift-to-drag ratio, L/D</dt><dd id="t-r">17.9</dd></div></dl>
-        <p id="t-say" class="mx-try__say" aria-live="polite">Maximum aerodynamic efficiency within the sweep. Equivalent supported mass: approximately 38 kg.</p>
+        <div class="mx-try__set"><button type="button" data-a="0">Level</button><button type="button" data-a="6">Best glide</button><button type="button" data-a="15">Steepest tested</button></div>
+        <dl><div><dt>Lift</dt><dd id="t-l">369 N</dd></div><div><dt>Drag</dt><dd id="t-d">20.6 N</dd></div><div><dt>Lift per unit of drag</dt><dd id="t-r">17.9</dd></div></dl>
+        <p id="t-say" class="mx-try__say" aria-live="polite">The sweet spot: the most lift for each unit of drag. The lift could hold up about 38 kg.</p>
       </div>
     </div>
-    <p class="mx-try__note">Eleven angles of attack were simulated; intermediate values are linearly interpolated. Forces are for the full aircraft at 50 m/s without control-surface deflection. The side view is schematic and does not represent the actual aerofoil section.</p>
+    <p class="mx-try__note">Eleven angles were simulated, and values between them are estimated by straight lines. Forces are for the full aircraft at 50 m/s, without control surfaces. The side view is a simple drawing, not the real wing section.</p>
   </section>
   <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Configuration</div><div class="mx-spec__v">Blended wing body, tailless</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Span · area · MAC</div><div class="mx-spec__v">1.60 m · 0.520 m² · 384 mm</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Flow</div><div class="mx-spec__v">50 m/s · Re 1.31 × 10⁶ · M 0.15</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Ansys Fluent · Workbench DPs · Python</div></div></div>
   <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>17.9</em></div><div class="mx-metric__l">maximum L/D, at α = 6°</div></div><div class="mx-metric"><div class="mx-metric__v">3.63 /rad</div><div class="mx-metric__l">lift-curve slope CLα (0.0634 /°)</div></div><div class="mx-metric"><div class="mx-metric__v">0.0106</div><div class="mx-metric__l">zero-lift drag CD0 · Oswald e = 0.90</div></div><div class="mx-metric"><div class="mx-metric__v">11% MAC</div><div class="mx-metric__l">static margin with CG at 25% MAC</div></div></div>
 
   <section class="mx-section" aria-labelledby="s1">
     <div class="mx-eyebrow"><span class="mx-idx">01</span>Objective</div>
-    <div class="mx-text"><h2 id="s1">Objective of the angle-of-attack sweep</h2><div><p>A blended-wing-body aircraft has no horizontal tail to provide stability and trim. The lifting surface determines lift, drag and longitudinal stability together, so these characteristics must be evaluated jointly across the angle-of-attack range rather than at a single design point.</p><p>The objective was to derive the principal first-order design parameters from one consistent CFD data set: lift-curve slope, zero-lift angle, drag polar, best L/D, endurance and range points, neutral point and static margin, and trim capability.</p></div></div>
+    <div class="mx-text"><h2 id="s1">Why sweep the whole envelope</h2><div><p>A blended wing body has no tail to fix its problems. The same wing has to carry the lift, set the drag and provide pitch stability, so the useful question is not "what is the lift at one angle?" but "how do lift, drag and pitching moment change together across the flight envelope?"</p><p>The goal was to extract every first-order design number from one consistent CFD sweep: lift-curve slope, zero-lift angle, drag polar, best L/D, endurance and range points, neutral point and static margin, and whether the airframe can trim.</p></div></div>
     
   </section>
   <section class="mx-section" aria-labelledby="s2">
@@ -120,7 +120,7 @@
   </section>
   <section class="mx-section" aria-labelledby="s3">
     <div class="mx-eyebrow"><span class="mx-idx">03</span>Flow field</div>
-    <div class="mx-text"><h2 id="s3">Flow-field characteristics</h2><div><p>Pathlines show the flow accelerating around the nose and swept leading edge, then slowing over the aft centre body before it leaves the trailing edge. The low-angle view shows the low-velocity, thickened flow over the aft centre body and inboard trailing edge.</p><p>The surface pressure plot shows the stagnation line running along the nose and swept leading edges, and two suction pockets over the inboard wing on either side of the centre body. The pressure distribution is symmetric, consistent with zero sideslip.</p></div></div>
+    <div class="mx-text"><h2 id="s3">What the flow is doing</h2><div><p>Pathlines show the flow accelerating around the nose and swept leading edge, then slowing over the aft centre body before it leaves the trailing edge. The low-angle view makes the slow, thickened flow over the aft centre body and inboard trailing edge easy to see.</p><p>The surface pressure plot shows the stagnation line running along the nose and swept leading edges, and two suction pockets over the inboard wing on either side of the centre body. The field is symmetric, as it should be at zero sideslip.</p></div></div>
     <figure class="mx-figure">
           <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 04"><img src="assets/img/bwb/bwb-pathlines-side.webp" alt="Low-angle perspective of pathlines over the blended-wing-body UAV showing a growing low-velocity region on the aft centre body" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
           <figcaption><b>FIG. 04</b><span>Low-angle view: low-velocity flow (blue) spreading over the aft centre body and inboard trailing edge.</span></figcaption>
@@ -128,12 +128,12 @@
   </section>
   <section class="mx-section" aria-labelledby="s4">
     <div class="mx-eyebrow"><span class="mx-idx">04</span>Coefficients</div>
-    <div class="mx-text"><h2 id="s4">Lift, drag and aerodynamic efficiency</h2><div><p>The lift curve is linear between −2° and 8° with C<sub>Lα</sub> = 3.63 /rad, below the 2π of a 2D section, as expected for an aspect ratio of 4.9. The highest lift in the sweep is C<sub>L</sub> = 0.93 at 15°, and it is still rising, so the true C<sub>L,max</sub> has not been reached.</p><p>Drag follows a parabolic polar with CD<sub>0</sub> = 0.0106 and Oswald efficiency e = 0.90. Maximum L/D of 17.9 occurs at 6°, within 1.5% of the polar's theoretical maximum. Hover over any chart to read exact values.</p></div></div>
+    <div class="mx-text"><h2 id="s4">Lift, drag and efficiency</h2><div><p>The lift curve is linear between −2° and 8° with C<sub>Lα</sub> = 3.63 /rad, sensibly below the 2π of a 2D section, as expected for an aspect ratio of 4.9. The highest lift in the sweep is C<sub>L</sub> = 0.93 at 15°, and it is still rising, so the true C<sub>L,max</sub> has not been reached.</p><p>Drag follows a parabolic polar with CD<sub>0</sub> = 0.0106 and Oswald efficiency e = 0.90. Maximum L/D of 17.9 occurs at 6°, within 1.5% of the polar's theoretical maximum. Hover over any chart to read exact values.</p></div></div>
     <div class="mx-chart-grid">
         <figure class="mx-chart" data-chart='{"x": "a", "y": "CL", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "CL", "xDigits": 0, "yDigits": 1, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[-4, -0.17118839337784414], [15, 1.0332405568033864]], "label": ""}, "mark": {"x": 15, "text": "0.93 at 15\u00b0", "dy": 18, "anchor": "end", "dx": -8}}' data-source="bwb-data" aria-label="Lift coefficient vs angle of attack">
           <figcaption class="mx-chart__title">Lift coefficient vs angle of attack</figcaption>
           <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
-          <p class="mx-chart__cap">Dashed: linear fit over −2° to 8° (C<sub>Lα</sub> = 0.0634 /°). Lift stays linear to about 10°, beyond which the slope decreases. C<sub>L</sub> is still rising at 15°, so stall lies beyond the sweep. Zero-lift angle α<sub>0</sub> = −1.3°.</p>
+          <p class="mx-chart__cap">Dashed: linear fit over −2° to 8° (C<sub>Lα</sub> = 0.0634 /°). Lift stays linear to about 10° and then begins to bend over. C<sub>L</sub> is still rising at 15°, so stall lies beyond the sweep. Zero-lift angle α<sub>0</sub> = −1.3°.</p>
         </figure>
         <figure class="mx-chart" data-chart='{"x": "CD", "y": "CL", "xLabel": "Drag coefficient CD", "yLabel": "CL", "xDigits": 2, "yDigits": 1, "nearest": "xy", "pathByX": false, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[0.01343, -0.2], [0.01217, -0.15], [0.01127, -0.1], [0.01073, -0.05], [0.01055, 0.0], [0.01073, 0.05], [0.01127, 0.1], [0.01217, 0.15], [0.01343, 0.2], [0.01505, 0.25], [0.01703, 0.3], [0.01936, 0.35], [0.02206, 0.4], [0.02512, 0.45], [0.02854, 0.5], [0.03231, 0.55], [0.03645, 0.6], [0.04095, 0.65], [0.0458, 0.7], [0.05102, 0.75], [0.05659, 0.8], [0.06253, 0.85], [0.06882, 0.9], [0.07548, 0.95]], "label": ""}}' data-source="bwb-data" aria-label="Drag polar">
           <figcaption class="mx-chart__title">Drag polar</figcaption>
@@ -148,13 +148,13 @@
         <figure class="mx-chart" data-chart='{"x": "a", "y": "Cm", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "Cm (about 25% MAC)", "xDigits": 0, "yDigits": 2, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]]}' data-source="bwb-data" aria-label="Pitching moment vs angle of attack">
           <figcaption class="mx-chart__title">Pitching moment vs angle of attack</figcaption>
           <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
-          <p class="mx-chart__cap">C<sub>mα</sub> = -0.0070 /° about the quarter-MAC reference: negative, so the airframe is statically stable. However, C<sub>m</sub> is already negative at zero lift, so it cannot trim at positive lift without reflex or elevon input.</p>
+          <p class="mx-chart__cap">C<sub>mα</sub> = -0.0070 /° about the quarter-MAC reference: negative, so the airframe is statically stable. But C<sub>m</sub> is already negative at zero lift, so it cannot trim at positive lift without reflex or elevon input.</p>
         </figure>
       </div>
   </section>
   <section class="mx-section" aria-labelledby="s5">
     <div class="mx-eyebrow"><span class="mx-idx">05</span>Stability</div>
-    <div class="mx-text"><h2 id="s5">Longitudinal stability and trim</h2><div><p>With the moment reference at 25% MAC, C<sub>mα</sub> = -0.0070 /° (dC<sub>m</sub>/dC<sub>L</sub> = −0.111). The neutral point sits at 36.1% MAC (444 mm from the nose), giving a static margin of 11% MAC: statically stable.</p><p>Trim is the limiting condition. C<sub>m0</sub> = -0.030 is negative, and a tailless aircraft needs a positive C<sub>m0</sub> to balance at positive lift. At this CG the airframe would only trim at C<sub>L</sub> = −0.27. Moving the CG aft to trim at best L/D would need it at 469 mm, which is behind the neutral point (static margin -6.5% MAC): unstable.</p><p>The baseline planform is therefore stable but needs pitching-moment correction before it can fly at its best L/D: a reflexed centre-body or outboard aerofoil, wing twist (washout), or a small trailing-edge elevon up-deflection.</p><p>Lateral-directional coefficients are small: side-force and yawing-moment coefficients stay at or below about 10⁻³, with the largest value (C<sub>Y</sub> = 0.00105) at 15°. One possible cause is slightly asymmetric separation near the top of the sweep; that has not been checked against the flow field.</p></div></div>
+    <div class="mx-text"><h2 id="s5">Stable, but not trimmed</h2><div><p>With the moment reference at 25% MAC, C<sub>mα</sub> = -0.0070 /° (dC<sub>m</sub>/dC<sub>L</sub> = −0.111). The neutral point sits at 36.1% MAC (444 mm from the nose), giving a static margin of 11% MAC: comfortably stable.</p><p>The catch is trim. C<sub>m0</sub> = -0.030 is negative, and a tailless aircraft needs a positive C<sub>m0</sub> to balance at positive lift. At this CG the airframe would only trim at C<sub>L</sub> = −0.27. Moving the CG aft to trim at best L/D would need it at 469 mm, which is behind the neutral point (static margin -6.5% MAC): unstable.</p><p>So the baseline planform is stable but needs pitching-moment correction before it can fly at its best L/D: a reflexed centre-body or outboard airfoil, wing twist (washout), or a small trailing-edge elevon up-deflection.</p><p>Laterally the aircraft behaves: side-force and yawing-moment coefficients stay at or below about 10⁻³, with the largest value (C<sub>Y</sub> = 0.00105) at 15°. One possible cause is slightly asymmetric separation near the top of the sweep; that has not been checked against the flow field.</p></div></div>
     
   </section>
   <section class="mx-section" aria-labelledby="s6">
@@ -177,12 +177,12 @@
   </section>
   <section class="mx-section" aria-labelledby="s7">
     <div class="mx-eyebrow"><span class="mx-idx">07</span>Next steps</div>
-    <div class="mx-text"><h2 id="s7">Recommended further work</h2><div><p>Evaluate reflexed aerofoil sections and elevon deflections to achieve trim, then repeat the stability analysis; extend the sweep beyond 15° to determine C<sub>L,max</sub> and the stall behaviour; perform a mesh-independence study on the coefficients; and compare the linear range with a vortex-lattice model (XFLR5 / AVL) for use in rapid design iteration.</p></div></div>
+    <div class="mx-text"><h2 id="s7">What I would do next</h2><div><p>Close the trim gap with a reflexed airfoil and elevon-deflection sweep, then re-run the stability reduction; extend the sweep past 15° to find C<sub>L,max</sub> and the stall behaviour; run a mesh-independence check on the coefficients; and cross-check the linear range against a vortex-lattice model (XFLR5 / AVL) for a fast design loop.</p></div></div>
     
   </section>
   <section class="mx-outcome" aria-label="Outcome">
     <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
-    <div><p>A complete aerodynamic database for a tailless BWB UAV from one CFD sweep: L/D 17.9, CD<sub>0</sub> 0.0106, e 0.90, and an 11% static margin. The baseline is statically stable but requires reflex or elevon deflection to trim at maximum L/D.</p><span class="mx-fine">Ansys Fluent · 11 design points · α −4° to 15° · V = 50 m/s</span></div>
+    <div><p>A complete aerodynamic database for a tailless BWB UAV from one CFD sweep: L/D 17.9, CD<sub>0</sub> 0.0106, e 0.90, and a 11% static margin, plus a clear design finding: the baseline is stable but needs reflex or elevon trim to fly at its best L/D.</p><span class="mx-fine">Ansys Fluent · 11 design points · α −4° to 15° · V = 50 m/s</span></div>
   </section>
 
   <a class="mx-next" href="Project-AeroFlux-III.dc.html">
@@ -244,14 +244,14 @@
   }
   function say(a, L) {
     var kg = Math.round(L / 9.81);
-    if (L < 0) return 'Below the zero-lift angle (α₀ = −1.3°): the net aerodynamic lift is negative.';
-    if (a < 3) return 'Low-lift, low-drag condition. Equivalent supported mass: approximately ' + kg + ' kg.';
-    if (a < 5) return 'L/D increases with angle of attack in this range. Equivalent supported mass: approximately ' + kg + ' kg.';
-    if (a !== 6 && a <= 7) return 'Near maximum L/D. Equivalent supported mass: approximately ' + kg + ' kg.';
-    if (a === 6) return 'Maximum aerodynamic efficiency within the sweep. Equivalent supported mass: approximately ' + kg + ' kg.';
-    if (a <= 10) return 'Lift continues to increase while L/D declines as lift-induced drag grows. Equivalent supported mass: approximately ' + kg + ' kg.';
-    if (a < 14) return 'The lift-curve slope is reducing and drag is rising rapidly. Equivalent supported mass: approximately ' + kg + ' kg.';
-    return 'Upper limit of the sweep: lift is approaching a plateau while drag departs from the parabolic polar. Equivalent supported mass: approximately ' + kg + ' kg.';
+    if (L < 0) return 'Nose down, the wing pushes the aircraft towards the ground instead of lifting it.';
+    if (a < 3) return 'A little lift for very little drag. The lift could hold up about ' + kg + ' kg.';
+    if (a < 5) return 'Lift is building faster than drag. It could hold up about ' + kg + ' kg.';
+    if (a !== 6 && a <= 7) return 'Close to the sweet spot. The lift could hold up about ' + kg + ' kg.';
+    if (a === 6) return 'The sweet spot: the most lift for each unit of drag. The lift could hold up about ' + kg + ' kg.';
+    if (a <= 10) return 'More lift, but each extra bit costs more drag. It could hold up about ' + kg + ' kg.';
+    if (a < 14) return 'Lift still climbs, but drag now rises much faster. It could hold up about ' + kg + ' kg.';
+    return 'Near the edge of the test. Lift has almost stopped growing while drag climbs quickly. It could hold up about ' + kg + ' kg.';
   }
   function num(v, d) { return v.toFixed(d).replace('-', '\u2212'); }
   function draw() {
