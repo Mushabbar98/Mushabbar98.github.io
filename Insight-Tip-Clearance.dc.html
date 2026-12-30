@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tip Clearance in Small Compressors | Mushabbar Husnain Noor</title>
-<meta name="description" content="Why tip clearance penalises small compressors, and why small turbomachines often choose centrifugal over axial stages.">
+<title>Tip-Clearance Effects in Small Compressors | Mushabbar Husnain Noor</title>
+<meta name="description" content="The effect of tip clearance on small compressors, and its role in selecting centrifugal over axial stages.">
 
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -18,14 +18,14 @@
 <link rel="canonical" href="https://mushabbar98.github.io/Insight-Tip-Clearance.dc.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mushabbar.Noor">
-<meta property="og:title" content="Tip Clearance in Small Compressors | Mushabbar Husnain Noor">
-<meta property="og:description" content="Why tip clearance penalises small compressors, and why small turbomachines often choose centrifugal over axial stages.">
+<meta property="og:title" content="Tip-Clearance Effects in Small Compressors | Mushabbar Husnain Noor">
+<meta property="og:description" content="The effect of tip clearance on small compressors, and its role in selecting centrifugal over axial stages.">
 <meta property="og:url" content="https://mushabbar98.github.io/Insight-Tip-Clearance.dc.html">
 <meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tip Clearance in Small Compressors", "description": "Why tip clearance penalises small compressors, and why small turbomachines often choose centrifugal over axial stages.", "url": "https://mushabbar98.github.io/Insight-Tip-Clearance.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tip-Clearance Effects in Small Compressors", "description": "The effect of tip clearance on small compressors, and its role in selecting centrifugal over axial stages.", "url": "https://mushabbar98.github.io/Insight-Tip-Clearance.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}}]}</script>
 </head>
 <body>
 
@@ -53,21 +53,21 @@
 <section class="sheet">
   <div class="wrap pagehead">
     <div class="kicker">Turbomachinery · 6 min read</div>
-    <h1>Why tip clearance punishes small compressors, and axial ones worst of all</h1>
+    <h1>Tip-Clearance Effects in Small-Scale Axial and Centrifugal Compressors</h1>
   </div>
 </section>
 <section class="sheet">
   <div class="wrap section" style="padding-top:0;">
     <div class="prose">
-      <p>When people compare axial and centrifugal compressors, the conversation usually starts with peak efficiency and stage pressure ratio, and on those numbers, a well-designed axial stage often wins at larger scale. But scale that same axial stage down to something you'd fit in a hand-held turbojet, and the comparison inverts, for a reason that rarely makes it onto the textbook chart.</p>
-      <h2>The clearance gap doesn't scale down with the blade</h2>
-      <p>Tip clearance is the small gap between a rotating blade tip and the surrounding casing. It has to exist for the rotor to spin without rubbing. Manufacturing tolerance, thermal growth, and bearing play all set a practical floor on how small that gap can be, and that floor doesn't shrink proportionally as the engine gets smaller. On a large industrial axial compressor, a clearance of a fraction of a millimetre is a rounding error against a blade height of tens of millimetres. Shrink the whole engine down for something in the 50–100 N thrust class, and that same absolute clearance can become a double-digit percentage of the blade span.</p>
-      <p>That matters because the flow leaking over the tip does no useful work on the rotor. It bypasses the intended flow path, rolls up into a tip-leakage vortex and mixes out downstream, taking pressure rise and efficiency with it. The loss scales roughly with clearance-to-blade-height ratio, so as blade height falls faster than the clearance can be manufactured down, tip losses grow disproportionately. Multi-stage axial designs compound the problem, since every stage pays the same tax.</p>
-      <h2>Why centrifugal sidesteps it</h2>
-      <p>A single-stage centrifugal compressor raises stagnation pressure through a different geometry: flow enters axially and is turned radially outward by a rotating impeller, with the pressure rise coming from both centrifugal effect and diffusion, rather than relying on a long stack of short blades. For a given mass flow and pressure ratio at small scale, a centrifugal impeller can be sized with a much more favourable blade-height-to-clearance ratio than an equivalent axial stage would need, because it doesn't need many short stages to build the same pressure rise.</p>
-      <p>This is the reasoning that shaped the compressor selection on a small-scale turbojet project of mine: at a 65 mm rotor diameter targeting roughly 80 N thrust, an axial stage would have needed blade heights small enough that tip-clearance losses would have eaten a large share of the efficiency gain axial staging is supposed to offer in the first place. Comparing estimated clearance-to-span ratios for a plausible axial stage against the centrifugal alternative settled the choice before any CFD was run.</p>
-      <h2>Where the trade reverses again</h2>
-      <p>None of this is a permanent rule. It is a statement about where the crossover sits. As rotor diameter grows, manufacturing tolerances become a smaller fraction of blade height, multi-stage axial compression regains its efficiency and pressure-ratio-per-stage advantages, and most large gas turbines are axial for good reason. The practical takeaway for anyone designing at small scale is to run the clearance-ratio number early, before committing to an architecture on the strength of a textbook efficiency curve that assumes a size regime you're not actually in.</p>
+      <p>Axial and centrifugal compressors are usually compared on peak efficiency and stage pressure ratio, and at large scale a well-designed axial stage often performs better on these measures. At the scale of a miniature turbojet the comparison can reverse, because tip-clearance losses become dominant.</p>
+      <h2>Tip clearance does not scale with blade height</h2>
+      <p>Tip clearance is the small gap between a rotating blade tip and the surrounding casing. It is required to prevent contact between rotor and casing. Manufacturing tolerance, thermal growth, and bearing play all set a practical lower limit on that gap, and that limit does not decrease in proportion to engine size. On a large industrial axial compressor, a clearance of a fraction of a millimetre is negligible relative to a blade height of tens of millimetres. In an engine of the 50–100 N thrust class, the same absolute clearance can become a double-digit percentage of the blade span.</p>
+      <p>Flow leaking over the tip does no useful work on the rotor. It bypasses the intended flow path, rolls up into a tip-leakage vortex and mixes out downstream, reducing pressure rise and efficiency. The loss scales roughly with clearance-to-blade-height ratio, so as blade height falls faster than the achievable clearance, tip losses grow disproportionately. Multi-stage axial designs compound the problem, since every stage incurs the same loss.</p>
+      <h2>Advantages of the centrifugal stage at small scale</h2>
+      <p>A single-stage centrifugal compressor raises stagnation pressure through a different geometry: flow enters axially and is turned radially outward by a rotating impeller, with the pressure rise coming from both centrifugal effect and diffusion, rather than relying on a long stack of short blades. For a given mass flow and pressure ratio at small scale, a centrifugal impeller can be sized with a much more favourable blade-height-to-clearance ratio than an equivalent axial stage would need, because it does not require many short stages to build the same pressure rise.</p>
+      <p>This consideration determined the compressor selection in my small-scale turbojet project. At a 65 mm rotor diameter targeting roughly 80 N thrust, an axial stage would have needed blade heights small enough for tip-clearance losses to offset much of the efficiency advantage expected of axial staging. Comparing estimated clearance-to-span ratios for a plausible axial stage against the centrifugal alternative established the choice before any CFD analysis.</p>
+      <h2>Scale dependence of the trade-off</h2>
+      <p>This conclusion is scale-dependent. As rotor diameter grows, manufacturing tolerances become a smaller fraction of blade height, multi-stage axial compression regains its efficiency and pressure-ratio-per-stage advantages, and most large gas turbines are therefore axial. For small-scale design, the clearance-to-span ratio should be estimated early, before an architecture is selected from efficiency correlations derived for larger machines.</p>
     </div>
     <div class="btn-row" style="margin-top:40px;">
       <a href="Insights.dc.html" class="btn">More insights</a>

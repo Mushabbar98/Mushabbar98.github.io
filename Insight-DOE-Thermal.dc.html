@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Response-Surface DoE for Flight-Envelope Thermal Analysis | Mushabbar Husnain Noor</title>
-<meta name="description" content="What a response-surface design of experiments buys you when qualifying avionics thermally across a flight envelope.">
+<meta name="description" content="Response-surface design of experiments for the thermal qualification of avionics across a flight envelope.">
 
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -19,13 +19,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mushabbar.Noor">
 <meta property="og:title" content="Response-Surface DoE for Flight-Envelope Thermal Analysis | Mushabbar Husnain Noor">
-<meta property="og:description" content="What a response-surface design of experiments buys you when qualifying avionics thermally across a flight envelope.">
+<meta property="og:description" content="Response-surface design of experiments for the thermal qualification of avionics across a flight envelope.">
 <meta property="og:url" content="https://mushabbar98.github.io/Insight-DOE-Thermal.dc.html">
 <meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Response-Surface DoE for Flight-Envelope Thermal Analysis", "description": "What a response-surface design of experiments buys you when qualifying avionics thermally across a flight envelope.", "url": "https://mushabbar98.github.io/Insight-DOE-Thermal.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Response-Surface DoE for Flight-Envelope Thermal Analysis", "description": "Response-surface design of experiments for the thermal qualification of avionics across a flight envelope.", "url": "https://mushabbar98.github.io/Insight-DOE-Thermal.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}}]}</script>
 </head>
 <body>
 
@@ -53,22 +53,22 @@
 <section class="sheet">
   <div class="wrap pagehead">
     <div class="kicker">Aerothermal · DoE · 6 min read</div>
-    <h1>What a Response-Surface DoE Buys You in Flight-Envelope Thermal Analysis</h1>
+    <h1>Response-Surface DoE for Flight-Envelope Thermal Analysis</h1>
   </div>
 </section>
 <section class="sheet">
   <div class="wrap section" style="padding-top:0;">
     <div class="prose">
-      <p>Qualifying an avionics LRU's thermal design under MIL-E-5400 means showing it stays within limits across the aircraft's full operating envelope: every altitude band, Mach number, duty cycle and bleed-air setting the platform can fly. Taken literally, that's dozens to hundreds of distinct operating points, and running a full CFD case for each one is rarely realistic on a qualification timeline.</p>
-      <h2>The sweep-everything approach breaks down fast</h2>
-      <p>A brute-force sweep does two things badly. First, it's slow. Each CFD case takes hours to set up, solve and post-process, and a fine-grained sweep of altitude × Mach × duty cycle × bleed setting multiplies that out to weeks. Second, it tells you less than it seems to: most of that compute goes toward confirming interpolatable behaviour between points you already understand, rather than finding the actual critical condition.</p>
-      <h2>Sample smart, then interpolate with a model, not a lookup table</h2>
-      <p>The alternative is a response-surface based design of experiments: choose a structured, minimal set of CFD runs across the operating-envelope parameters, enough to characterize how temperature responds to each variable and to their interactions, rather than one run per real-world combination, then fit a response surface (or, in the MIDEC method described on the Research page, a dimensionless empirical-corrector formulation) to that sparse dataset. The result is a fast algorithm, not a lookup table: given any altitude/Mach/duty-cycle/bleed combination inside the sampled range, it predicts the LRU's temperature response without a new CFD run.</p>
-      <p>Two things make this defensible rather than just convenient. First, the DoE sample has to span the parameter space properly (corners, midpoints and a few interior points), not just the conditions that look obviously critical, because the true worst case is sometimes not where intuition expects it. Second, every response-surface prediction gets checked against dedicated CFD runs and environmental thermal-chamber test data at a handful of held-out points, so the interpolation's error bars are known rather than assumed.</p>
-      <h2>What it found in practice</h2>
-      <p>On the AEROFLUX programme, this approach is what surfaced the actual critical condition: slow-speed flight at high altitude with 1% engine bleed, rather than the high-Mach, high-bleed condition that might look more thermally aggressive on paper. A brute-force sweep would have found it eventually, at several times the compute and schedule cost, and with less insight into why it is critical. The response-surface fit also gives you the sensitivity of temperature to each input, not just an answer at one point.</p>
-      <h2>When this approach is the wrong call</h2>
-      <p>Response-surface methods assume the underlying physics varies smoothly enough across the parameter space to interpolate. They are a poor fit if the system has sharp regime changes (like a flow separation onset or a phase-change threshold) inside the sampled range, since a sparse DoE can miss a real discontinuity between sample points. In those cases, denser sampling around the suspected transition, or falling back to full sweeps in that sub-region, is worth the extra cost.</p>
+      <p>Qualifying an avionics LRU's thermal design under MIL-E-5400 requires demonstrating compliance across the aircraft's full operating envelope of altitude, Mach number, duty cycle and bleed-air setting. This represents dozens to hundreds of distinct operating points, and a full CFD case for each is rarely feasible within a qualification schedule.</p>
+      <h2>Limitations of a full-factorial CFD sweep</h2>
+      <p>A full-factorial sweep has two principal limitations. The first is cost. Each CFD case takes hours to set up, solve and post-process, and a fine-grained sweep of altitude × Mach × duty cycle × bleed setting extends the total to weeks. The second is low information yield: most of the computation confirms behaviour that could be interpolated between known points, rather than identifying the critical condition.</p>
+      <h2>Structured sampling and response-surface modelling</h2>
+      <p>The alternative is a response-surface based design of experiments: choose a structured, minimal set of CFD runs across the operating-envelope parameters, enough to characterize how temperature responds to each variable and to their interactions, rather than one run per real-world combination, then fit a response surface (or, in the MIDEC method described on the Research page, a dimensionless empirical-corrector formulation) to that sparse dataset. The result is a computationally inexpensive predictive model: given any altitude/Mach/duty-cycle/bleed combination inside the sampled range, it predicts the LRU's temperature response without a new CFD run.</p>
+      <p>Two conditions are required for the method to be defensible. First, the DoE sample has to span the full parameter space (corners, midpoints and a few interior points), not just the conditions that look obviously critical, because the critical case does not always coincide with engineering expectation. Second, every response-surface prediction is checked against dedicated CFD runs and environmental thermal-chamber test data at selected held-out points, so that the interpolation error is quantified rather than assumed.</p>
+      <h2>Application to the AEROFLUX programme</h2>
+      <p>In the AEROFLUX programme, this approach identified the critical condition: slow-speed flight at high altitude with 1% engine bleed, rather than the high-Mach, high-bleed condition that might initially appear more severe. A full-factorial sweep would have identified the same condition at several times the computational cost, with less insight into its cause. The response surface also provides the sensitivity of temperature to each input parameter.</p>
+      <h2>Limits of applicability</h2>
+      <p>Response-surface methods assume the underlying physics varies smoothly enough across the parameter space to interpolate. They are unsuitable where the system has sharp regime changes (such as a flow separation onset or a phase-change threshold) inside the sampled range, since a sparse DoE can miss a real discontinuity between sample points. In those cases, denser sampling around the suspected transition, or a full sweep in that sub-region, is justified despite the additional cost.</p>
     </div>
     <div class="btn-row" style="margin-top:40px;">
       <a href="Project-AeroFlux-II.dc.html" class="btn primary">See the applied thermal project</a>

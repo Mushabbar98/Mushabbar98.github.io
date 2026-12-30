@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visualizing 2-Way FSI Results | Mushabbar Husnain Noor</title>
-<meta name="description" content="How to show fluid and structural results together in CFD-Post or EnSight without losing the coupling between them.">
+<meta name="description" content="Methods for presenting coupled fluid and structural results in CFD-Post and EnSight.">
 
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -19,13 +19,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mushabbar.Noor">
 <meta property="og:title" content="Visualizing 2-Way FSI Results | Mushabbar Husnain Noor">
-<meta property="og:description" content="How to show fluid and structural results together in CFD-Post or EnSight without losing the coupling between them.">
+<meta property="og:description" content="Methods for presenting coupled fluid and structural results in CFD-Post and EnSight.">
 <meta property="og:url" content="https://mushabbar98.github.io/Insight-FSI-Visualization.dc.html">
 <meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Visualizing 2-Way FSI Results", "description": "How to show fluid and structural results together in CFD-Post or EnSight without losing the coupling between them.", "url": "https://mushabbar98.github.io/Insight-FSI-Visualization.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Visualizing 2-Way FSI Results", "description": "Methods for presenting coupled fluid and structural results in CFD-Post and EnSight.", "url": "https://mushabbar98.github.io/Insight-FSI-Visualization.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}}]}</script>
 </head>
 <body>
 
@@ -53,20 +53,20 @@
 <section class="sheet">
   <div class="wrap pagehead">
     <div class="kicker">FSI · Ansys · 5 min read</div>
-    <h1>Visualizing 2-Way FSI Results Without Losing the Coupling</h1>
+    <h1>Coupled Visualization of Two-Way FSI Results</h1>
   </div>
 </section>
 <section class="sheet">
   <div class="wrap section" style="padding-top:0;">
     <div class="prose">
-      <p>Two-way fluid-structure interaction produces two solutions that only mean something together: a flow field that deforms a structure, and a deformed structure that changes the flow field back. The mistake I see most often is presenting them separately: a Fluent contour in one image, a Mechanical deformation plot in another. That quietly discards the thing FSI was run to capture, which is the coupling itself.</p>
-      <h2>Keep both solution cells linked</h2>
-      <p>In a coupled Fluent + Mechanical system, the practical fix is to bring both solution cells into a single CFD-Post session rather than exporting each one to its own post-processor. With both solutions linked, you can overlay the deformed structural mesh directly on the flow-field contour, at the same solution time step, and show pressure loading and displacement as one consistent picture instead of two that the viewer has to mentally superimpose.</p>
-      <p>This matters most for anything with a flutter or resonance question attached (a wing, a blade, a slender panel), where the interesting physics is the phase relationship between aerodynamic loading and structural response. A static side-by-side comparison can make a stable, damped response look identical to a growing flutter mode; only the coupled, time-resolved view actually distinguishes them.</p>
-      <h2>When the model gets too large for one post-processor</h2>
-      <p>For larger transient FSI cases with long time histories, fine structural meshes or several coupled bodies, CFD-Post's linked-solution approach gets unwieldy. EnSight is a reasonable alternative for these cases: it handles multi-domain, multi-solver datasets more comfortably at scale, at the cost of a steeper setup for a one-off analysis. My rule of thumb is to stay in CFD-Post for single-body flutter/aeroelastic studies where the linked-cell workflow is fast to set up, and move to EnSight once the case involves multiple coupled bodies or a transient history long enough that CFD-Post's session files become slow to navigate.</p>
-      <h2>What this looks like in practice</h2>
-      <p>On UAV aeroelastic flutter work, the combined visualization is what lets a flutter boundary be read off with confidence. The animation shows the structural mode growing or decaying in step with the pressure field driving it, rather than presenting a displacement number that has to be trusted on its own. That single view tends to answer the stakeholder's real question, "is this going to flutter, and at what condition", faster than a written table of modal frequencies ever does.</p>
+      <p>Two-way fluid-structure interaction produces two interdependent solutions: a flow field that deforms a structure, and a deformed structure that modifies the flow field. The two are often presented separately, with a Fluent contour in one figure and a Mechanical deformation plot in another. This omits the coupling that the FSI analysis was intended to capture.</p>
+      <h2>Linked solution cells in CFD-Post</h2>
+      <p>In a coupled Fluent + Mechanical system, the recommended approach is to load both solution cells into a single CFD-Post session rather than exporting each one to its own post-processor. With both solutions linked, the deformed structural mesh can be overlaid on the flow-field contour at the same time step, so that pressure loading and displacement appear in a single consistent figure.</p>
+      <p>This is most important in flutter and resonance studies of wings, blades and slender panels, where the governing physics is the phase relationship between aerodynamic loading and structural response. A static side-by-side comparison can make a stable, damped response look identical to a growing flutter mode; only the coupled, time-resolved view distinguishes them.</p>
+      <h2>Post-processing of larger models</h2>
+      <p>For larger transient FSI cases with long time histories, fine structural meshes or several coupled bodies, CFD-Post's linked-solution approach becomes impractical. EnSight is a reasonable alternative for these cases: it handles large multi-domain, multi-solver datasets more efficiently, at the cost of a steeper setup for a one-off analysis. My practice is to use CFD-Post for single-body flutter/aeroelastic studies where the linked-cell workflow is fast to set up, and EnSight once the case involves multiple coupled bodies or a transient history long enough that CFD-Post's session files become slow to navigate.</p>
+      <h2>Application to flutter analysis</h2>
+      <p>On UAV aeroelastic flutter work, combined visualization supports reliable identification of the flutter boundary. The animation shows the structural mode growing or decaying in step with the pressure field driving it, rather than an isolated displacement value. It communicates the flutter condition more directly than a table of modal frequencies.</p>
     </div>
     <div class="btn-row" style="margin-top:40px;">
       <a href="Insights.dc.html" class="btn">More insights</a>
