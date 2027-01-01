@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Electric Speed Plane: Design, AVL and CFD Analysis — Mushabbar Husnain Noor</title>
+<meta name="description" content="Design of a 1.0 m electric RC speed plane with full CAD assembly, AVL stability derivatives and a thirteen-point Ansys Fluent angle-of-attack sweep at 35 m/s, by aerodynamics engineer Mushabbar Husnain Noor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mhn.css">
+<script src="assets/case.js"></script>
+<script src="assets/charts.js"></script>
+
+<link rel="canonical" href="https://mushabbar98.github.io/Project-Speed-Plane.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Electric Speed Plane: Design, AVL and CFD Analysis — Mushabbar Husnain Noor">
+<meta property="og:description" content="Design of a 1.0 m electric RC speed plane with full CAD assembly, AVL stability derivatives and a thirteen-point Ansys Fluent angle-of-attack sweep at 35 m/s, by aerodynamics engineer Mushabbar Husnain Noor.">
+<meta property="og:url" content="https://mushabbar98.github.io/Project-Speed-Plane.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/brand/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Electric Speed Plane: Design, AVL and CFD Analysis", "description": "Design of a 1.0 m electric RC speed plane with full CAD assembly, AVL stability derivatives and a thirteen-point Ansys Fluent angle-of-attack sweep at 35 m/s, by aerodynamics engineer Mushabbar Husnain Noor.", "url": "https://mushabbar98.github.io/Project-Speed-Plane.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/speedplane/cad-iso.webp"}]}</script>
+</head>
+<body>
+
+
+  <header class="mx-nav">
+    <div class="wrap">
+      <a href="index.html" class="mx-nav__brand">Mushabbar.Noor</a>
+      <nav class="mx-nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html" aria-current="page">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html">Insights</a>
+      </nav>
+      <div class="mx-nav__right">
+        <a href="Contact.dc.html" class="mx-btn mx-btn--primary mx-btn--sm">Start a project</a>
+        <button class="mx-btn mx-btn--sm mx-nav__toggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+<main>
+<script type="application/json" id="sp-data">[{"a": -4, "CL": -0.27447, "CD": 0.026519, "LD": -10.3499, "Cm": 0.03774, "L": -24.795, "Dr": 2.3957}, {"a": -2, "CL": -0.11225, "CD": 0.020963, "LD": -5.355, "Cm": 0.00308, "L": -10.141, "Dr": 1.8937}, {"a": 0, "CL": 0.05481, "CD": 0.019745, "LD": 2.7758, "Cm": -0.01859, "L": 4.951, "Dr": 1.7837}, {"a": 2, "CL": 0.22419, "CD": 0.021984, "LD": 10.1979, "Cm": -0.04403, "L": 20.253, "Dr": 1.986}, {"a": 3, "CL": 0.30873, "CD": 0.024348, "LD": 12.6799, "Cm": -0.05659, "L": 27.89, "Dr": 2.1996}, {"a": 4, "CL": 0.39291, "CD": 0.027692, "LD": 14.1886, "Cm": -0.06944, "L": 35.495, "Dr": 2.5017}, {"a": 5, "CL": 0.47602, "CD": 0.031667, "LD": 15.0319, "Cm": -0.08118, "L": 43.002, "Dr": 2.8607}, {"a": 6, "CL": 0.55772, "CD": 0.036681, "LD": 15.2044, "Cm": -0.09341, "L": 50.383, "Dr": 3.3137}, {"a": 7, "CL": 0.63787, "CD": 0.042628, "LD": 14.9638, "Cm": -0.10745, "L": 57.624, "Dr": 3.8509}, {"a": 8, "CL": 0.71622, "CD": 0.049596, "LD": 14.441, "Cm": -0.12413, "L": 64.702, "Dr": 4.4804}, {"a": 9, "CL": 0.79082, "CD": 0.057677, "LD": 13.7111, "Cm": -0.14224, "L": 71.44, "Dr": 5.2104}, {"a": 10, "CL": 0.81742, "CD": 0.071354, "LD": 11.4557, "Cm": -0.17479, "L": 73.843, "Dr": 6.446}, {"a": 12, "CL": 0.86776, "CD": 0.113057, "LD": 7.6754, "Cm": -0.20322, "L": 78.391, "Dr": 10.2133}]</script>
+<script type="application/json" id="sp-span">[{"y": 0.003, "s": 0.3025, "cl": 0.2714}, {"y": 0.027, "s": 0.3021, "cl": 0.2715}, {"y": 0.053, "s": 0.3013, "cl": 0.2711}, {"y": 0.078, "s": 0.3, "cl": 0.2702}, {"y": 0.102, "s": 0.2981, "cl": 0.269}, {"y": 0.128, "s": 0.2954, "cl": 0.2683}, {"y": 0.152, "s": 0.2922, "cl": 0.267}, {"y": 0.177, "s": 0.2882, "cl": 0.2651}, {"y": 0.201, "s": 0.2836, "cl": 0.2637}, {"y": 0.224, "s": 0.2783, "cl": 0.2618}, {"y": 0.248, "s": 0.2717, "cl": 0.2603}, {"y": 0.273, "s": 0.2639, "cl": 0.2583}, {"y": 0.298, "s": 0.2549, "cl": 0.255}, {"y": 0.323, "s": 0.2442, "cl": 0.253}, {"y": 0.347, "s": 0.2317, "cl": 0.2494}, {"y": 0.373, "s": 0.2168, "cl": 0.2457}, {"y": 0.398, "s": 0.1989, "cl": 0.2409}, {"y": 0.423, "s": 0.1769, "cl": 0.2347}, {"y": 0.448, "s": 0.1487, "cl": 0.2231}, {"y": 0.472, "s": 0.107, "cl": 0.2054}, {"y": 0.492, "s": 0.044, "cl": 0.1389}]</script>
+<div class="wrap">
+  <div class="mx-crumb"><a href="index.html">Home</a> / <a href="Projects.dc.html">Projects</a> / Electric speed plane</div>
+  <section class="mx-case-hero">
+    <div>
+      <div class="mx-kicker">Independent project · Aircraft design · AVL · CFD</div>
+      <h1>Electric Speed Plane: Design, AVL and CFD Analysis</h1>
+    </div>
+    <div>
+      <p class="mx-lede">Design and aerodynamic analysis of a 1.0 m electric RC speed plane: a complete CAD assembly, stability and control derivatives from AVL, and a thirteen-point Ansys Fluent angle-of-attack sweep at 35 m/s.</p>
+      <div class="mx-tags"><span class="mx-tag">Aircraft design</span><span class="mx-tag">CAD</span><span class="mx-tag">AVL</span><span class="mx-tag">CFD</span><span class="mx-tag">Stability</span></div>
+    </div>
+  </section>
+  <div class="mx-hero-fig">
+    <figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/speedplane/cad-iso.webp" alt="CAD render of an electric speed plane with a superelliptic wing, carbon pod, slim tail boom and swept fin" width="2000" height="1078"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 01</b><span>CAD assembly: 1.0 m wing, carbon pod and boom, folding propeller and low-set tailplane.</span></figcaption>
+        </figure>
+  </div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">Summary</h2><div class="mx-brief__grid"><div><h3>Problem</h3><p>A speed plane needs low drag at low lift, while keeping enough stability and stall margin for hand launch and landing.</p></div><div><h3>Method</h3><p>Parametric CAD, AVL for stability and control derivatives, and Ansys Fluent at thirteen angles of attack from −4° to 12°.</p></div><div><h3>Key findings</h3><p>Maximum L/D is 15.2 at 6°, with a static margin of 15% MAC. Stall begins between 9° and 10°. AVL matches the CFD lift-curve slope within 6%.</p></div></div></section>
+  <section class="mx-try" id="try" aria-labelledby="try-h">
+    <div class="mx-try__head"><h2 id="try-h">Interactive angle-of-attack sweep</h2><p>Adjust the angle of attack to examine the variation in lift, drag and L/D. Values are taken from the CFD results reported on this page.</p></div>
+    <div class="mx-try__body">
+      <div class="mx-try__scene">
+        <svg viewBox="0 20 720 380" role="img" aria-labelledby="try-svg"><title id="try-svg">Side-view schematic of a wing section at varying angle of attack, with lift and drag vectors</title>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="context-stroke"/></marker></defs>
+          <g class="t-air"><path d="M24,170 H104"/><path d="M24,240 H104"/><path d="M24,310 H104"/></g>
+          <text x="24" y="352" class="t-lab">V∞ = 35 m/s</text>
+          <path d="M150,240 H690" class="t-hor"/>
+          <g id="t-wing" transform="translate(420 240) rotate(6) scale(1.35)"><path d="M-190.0,-0.0 L-188.9,-2.4 L-185.6,-4.9 L-180.1,-7.2 L-172.4,-9.5 L-162.8,-11.7 L-151.3,-13.6 L-137.9,-15.3 L-123.0,-16.7 L-106.6,-17.8 L-89.0,-18.5 L-70.3,-18.8 L-50.8,-18.7 L-30.7,-18.3 L-10.3,-17.6 L10.3,-16.6 L30.7,-15.4 L50.8,-14.0 L70.3,-12.5 L89.0,-10.9 L106.6,-9.3 L123.0,-7.7 L137.9,-6.2 L151.3,-4.7 L162.8,-3.4 L172.4,-2.2 L180.1,-1.3 L185.6,-0.6 L188.9,-0.1 L190.0,0.0 L190.0,-0.0 L188.9,0.1 L185.6,0.3 L180.1,0.6 L172.4,1.1 L162.8,1.7 L151.3,2.3 L137.9,3.1 L123.0,3.9 L106.6,4.8 L89.0,5.7 L70.3,6.6 L50.8,7.6 L30.7,8.5 L10.3,9.3 L-10.3,10.1 L-30.7,10.7 L-50.8,11.2 L-70.3,11.6 L-89.0,11.8 L-106.6,11.8 L-123.0,11.5 L-137.9,11.0 L-151.3,10.3 L-162.8,9.2 L-172.4,7.9 L-180.1,6.3 L-185.6,4.4 L-188.9,2.3 L-190.0,-0.0 Z" class="t-body"/><path d="M-190,0 H190" class="t-chord"/></g>
+          <path id="t-lift" class="t-lift" marker-end="url(#ah)" d="M395,240 V140"/>
+          <path id="t-drag" class="t-drag" marker-end="url(#ah)" d="M395,240 H380"/>
+          <text class="t-lab t-lab--lift" x="24" y="58">Lift</text>
+          <text class="t-lab t-lab--drag" x="24" y="88">Drag (scaled 5×)</text>
+        </svg>
+      </div>
+      <div class="mx-try__panel">
+        <label for="t-a">Angle of attack α <output id="t-ao" for="t-a">6°</output></label>
+        <input type="range" id="t-a" min="-4" max="12" step="0.5" value="6">
+        <div class="mx-try__set"><button type="button" data-a="0">α = 0°</button><button type="button" data-a="6">Maximum L/D</button><button type="button" data-a="12">Upper limit, 12°</button></div>
+        <dl><div><dt>Lift</dt><dd id="t-l">50 N</dd></div><div><dt>Drag</dt><dd id="t-d">3.3 N</dd></div><div><dt>Lift-to-drag ratio, L/D</dt><dd id="t-r">15.2</dd></div></dl>
+        <p id="t-say" class="mx-try__say" aria-live="polite">Maximum aerodynamic efficiency within the sweep.</p>
+      </div>
+    </div>
+    <p class="mx-try__note">Thirteen angles of attack were simulated; intermediate values are linearly interpolated. Forces are for the full aircraft at 35 m/s without control-surface deflection. The section drawn is the NACA 1408 used on the wing.</p>
+  </section>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Configuration</div><div class="mx-spec__v">Electric pod-and-boom speed plane</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Span · area · MAC</div><div class="mx-spec__v">1.00 m · 0.1204 m² · 125.6 mm</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Flow</div><div class="mx-spec__v">35 m/s · Re 3.0 × 10⁵ · M 0.10</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">CAD · AVL · Gmsh · Ansys Fluent · Python</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>15.2</em></div><div class="mx-metric__l">maximum L/D, at α = 6°</div></div><div class="mx-metric"><div class="mx-metric__v">4.84 /rad</div><div class="mx-metric__l">lift-curve slope CLα (0.0845 /°)</div></div><div class="mx-metric"><div class="mx-metric__v">0.0195</div><div class="mx-metric__l">zero-lift drag CD0 · Oswald e = 0.73</div></div><div class="mx-metric"><div class="mx-metric__v">15% MAC</div><div class="mx-metric__l">static margin with CG at 44 mm</div></div></div>
+
+  <section class="mx-section" aria-labelledby="s1">
+    <div class="mx-eyebrow"><span class="mx-idx">01</span>Design</div>
+    <div class="mx-text"><h2 id="s1">Configuration and sizing</h2><div><p>The aircraft is a small electric speed plane for hand launch. A slim pod carries the motor, battery and radio gear ahead of a carbon tail boom, which keeps the wetted area low. The layout follows the pod-and-boom arrangement of competition-style electric models such as those from HJK Speedwings.</p><p>The wing has a superelliptic planform with a NACA 1408 section: 1.0 m span, 140 mm root chord, 0.1204 m² area and an aspect ratio of 8.3. The thin 8% section favours low drag at speed over maximum lift. Tailplane and fin use NACA 0008. The tailplane sits low on the boom with a full-span elevator behind a hinge at 68% chord.</p><p>The design mass is 0.80 kg, giving a wing loading of 6.6 kg/m². The motor is rated at 1.8 kg static thrust on a 3S battery, about 2.3 times the weight. The centre of gravity is set at 44 mm behind the root leading edge.</p></div></div>
+    <div class="mx-figs"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/speedplane/cad-three-view.webp" alt="Dimensioned plan, side and front views of the speed plane" width="2000" height="1103" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 02</b><span>Principal dimensions. The centre of gravity is 44 mm behind the root leading edge.</span></figcaption>
+        </figure>
+</div>
+  </section>
+  <section class="mx-section" aria-labelledby="s2">
+    <div class="mx-eyebrow"><span class="mx-idx">02</span>CAD</div>
+    <div class="mx-text"><h2 id="s2">Airframe and internal layout</h2><div><p>The complete airframe was modelled as a parametric CAD assembly, from the outer surfaces down to servo arms, pushrods and mounting blocks. The same model supplied the reference dimensions for the aerodynamic analysis and the solid for CFD meshing.</p><p>The wing is a foam core with a composite skin and a 700 mm carbon tube spar, bolted to the pod through two plywood blocks. The battery slides in beneath the wing, close to the centre of gravity, and the speed controller sits in the cooling air under the hatch. Two shallow fairings under the wing cover the aileron servos.</p></div></div>
+    <div class="mx-figs"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 03"><img src="assets/img/speedplane/cad-inside.webp" alt="Cutaway side view of the pod with labels for the motor, speed controller, battery, servo and boom" width="2000" height="691" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 03</b><span>Cutaway of the pod with the wing removed, showing the internal layout.</span></figcaption>
+        </figure>
+<figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 04"><img src="assets/img/speedplane/cad-underside.webp" alt="CAD render of the speed plane from below showing the servo fairings, pushrods and tail" width="2000" height="922" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 04</b><span>Underside: aileron servo fairings and linkages, pod cooling slots and elevator horn.</span></figcaption>
+        </figure>
+</div>
+  </section>
+  <section class="mx-section" aria-labelledby="s3">
+    <div class="mx-eyebrow"><span class="mx-idx">03</span>AVL</div>
+    <div class="mx-text"><h2 id="s3">Vortex-lattice analysis</h2><div><p>AVL was used for a fast first assessment of lift, stability and control. The model contains the wing, tailplane and fin with their real planforms and camber, plus aileron and elevator surfaces. The pod and boom are not included, and the method is inviscid.</p><p>AVL gives a lift-curve slope of 5.10 /rad and a neutral point 69 mm behind the root leading edge, a static margin of 20% MAC. The span loading is close to elliptic, which is the purpose of the superelliptic planform.</p><p>The derivatives show strong pitch and roll damping and positive directional stability (C<sub>nβ</sub> &gt; 0). The dihedral effect C<sub>lβ</sub> is almost zero because the wing is flat, so the ailerons must be used to keep the wings level.</p></div></div>
+    <div class="mx-chart-grid">
+        <figure class="mx-chart" data-chart='{"x": "y", "y": "s", "xLabel": "Distance from centreline y (m)", "yLabel": "c\u00b7cl / MAC", "xDigits": 1, "yDigits": 2, "zero": true, "tip": [["y", "y", 3, " m"], ["s", "c\u00b7c<sub>l</sub>/MAC", 3], ["cl", "local c<sub>l</sub>", 3]], "fit": {"pts": [[0.0, 0.3119], [0.013, 0.3118], [0.026, 0.3115], [0.038, 0.311], [0.051, 0.3102], [0.064, 0.3093], [0.077, 0.3082], [0.09, 0.3068], [0.103, 0.3052], [0.115, 0.3035], [0.128, 0.3015], [0.141, 0.2992], [0.154, 0.2968], [0.167, 0.294], [0.179, 0.2911], [0.192, 0.2879], [0.205, 0.2844], [0.218, 0.2807], [0.231, 0.2767], [0.244, 0.2724], [0.256, 0.2677], [0.269, 0.2628], [0.282, 0.2575], [0.295, 0.2519], [0.308, 0.2458], [0.321, 0.2394], [0.333, 0.2325], [0.346, 0.2251], [0.359, 0.2171], [0.372, 0.2085], [0.385, 0.1993], [0.397, 0.1892], [0.41, 0.1783], [0.423, 0.1662], [0.436, 0.1528], [0.449, 0.1376], [0.462, 0.12], [0.474, 0.0986], [0.487, 0.0702], [0.5, 0.0]], "label": ""}}' data-source="sp-span" aria-label="AVL spanwise lift distribution at α = 2°">
+          <figcaption class="mx-chart__title">AVL spanwise lift distribution at α = 2°</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Solid: AVL half-span loading. Dashed: ellipse with the same wing lift. The superelliptic planform stays close to elliptic, carrying slightly less at the root and more near the tip.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "y", "y": "cl", "xLabel": "Distance from centreline y (m)", "yLabel": "local cl", "xDigits": 1, "yDigits": 2, "zero": true, "tip": [["y", "y", 3, " m"], ["cl", "local c<sub>l</sub>", 3]]}' data-source="sp-span" aria-label="AVL local lift coefficient at α = 2°">
+          <figcaption class="mx-chart__title">AVL local lift coefficient at α = 2°</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">The local c<sub>l</sub> is highest at the centre and falls towards the tips. This suggests that the inboard wing reaches its limit first, which favours keeping roll control near stall.</p>
+        </figure>
+</div><div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>AVL derivatives at α = 2°</th><th></th><th></th><th></th></tr></thead><tbody><tr><td>Lift</td><td>C<sub>Lα</sub> = 5.105</td><td>C<sub>Lq</sub> = 8.435</td><td>C<sub>Lδe</sub> = 0.355</td></tr>
+<tr><td>Pitching moment</td><td>C<sub>mα</sub> = −1.012</td><td>C<sub>mq</sub> = −15.268</td><td>C<sub>mδe</sub> = −1.304</td></tr>
+<tr><td>Side force</td><td>C<sub>Yβ</sub> = −0.161</td><td>C<sub>Yr</sub> = 0.157</td><td>C<sub>Yp</sub> = 0.029</td></tr>
+<tr><td>Rolling moment</td><td>C<sub>lβ</sub> = −0.010</td><td>C<sub>lp</sub> = −0.494</td><td>C<sub>lδa</sub> = 0.248</td></tr>
+<tr><td>Yawing moment</td><td>C<sub>nβ</sub> = 0.074</td><td>C<sub>nr</sub> = −0.073</td><td>C<sub>np</sub> = −0.041</td></tr>
+</tbody></table></div><p class="mx-chart__cap" style="margin-top:12px;">Per radian, body axes, about the CG. Rates are normalised as pb/2V, qc/2V and rb/2V. Positive elevator is trailing edge down.</p>
+  </section>
+  <section class="mx-section" aria-labelledby="s4">
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>CFD setup</div>
+    <div class="mx-text"><h2 id="s4">Mesh, solver and conditions</h2><div><p>The CFD model is a half aircraft with a symmetry plane, power off and without the propeller. Control gaps and linkages were removed, and the trailing edges were given a small constant thickness so that they mesh cleanly.</p><p>The mesh has 3.81 million cells: 2.98 million prisms in 20 layers against the walls and 0.83 million tetrahedra outside them. The first layer is 0.015 mm high. It was generated with Gmsh and a Python prism-layer step, then solved in Ansys Fluent as steady flow with the SST k-ω turbulence model.</p><p>Thirteen angles of attack from −4° to 12° were run at 35 m/s (Re = 3.0 × 10⁵ on the MAC, Mach 0.10). Forces and moments were exported for each component, then converted to wind axes. At α = 0°, wall y<sup>+</sup> is about 1 over most of the surface and peaks at 2.7, so the boundary layer is resolved to the wall.</p><p>The results are steady-RANS predictions. They have not been compared with wind-tunnel or flight data, and the points at 10° and 12° are indicative because the wing is stalling.</p></div></div>
+    <div class="mx-figs mx-figs--2-auto"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 05"><img src="assets/img/speedplane/mesh-wing-pod.webp" alt="Computational mesh on the wing, pod and boom with the symmetry plane behind" width="2000" height="1250" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 05</b><span>Surface mesh at the wing and pod joint, with the prism layers (green) on the symmetry plane.</span></figcaption>
+        </figure>
+<figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 06"><img src="assets/img/speedplane/mesh-layers.webp" alt="Close-up of 20 prism layers around the nose cone" width="2000" height="1250" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 06</b><span>Prism layers around the nose cone. The first cell is 0.015 mm high.</span></figcaption>
+        </figure>
+</div><div class="mx-figs"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 07"><img src="assets/img/speedplane/yplus.webp" alt="Wall y plus contour on the speed plane, from 0.07 to 2.69" width="1950" height="1290" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 07</b><span>Wall y<sup>+</sup> at α = 0°: near 1 on the wing, highest along the leading edges (maximum 2.69).</span></figcaption>
+        </figure>
+</div>
+  </section>
+  <section class="mx-section" aria-labelledby="s5">
+    <div class="mx-eyebrow"><span class="mx-idx">05</span>Flow field</div>
+    <div class="mx-text"><h2 id="s5">Pressure and flow at α = 0°</h2><div><p>The surface pressure peaks at the nose cone and along the leading edges. Suction on the wing is strongest at about 20% chord, where C<sub>p</sub> is about −0.3, and recovers gently towards the trailing edge. There is no suction spike at the leading edge, which is expected for a thin section near its design lift.</p><p>Pathlines stay attached across the wing and tail, with the slowest flow in the wake of the pod and boom. On the lower surface, the flow slows ahead of each servo fairing and leaves a narrow low-speed wake behind it. The two fairings account for 4.4% of the drag at this angle, nearly as much as the pod.</p></div></div>
+    <div class="mx-figs"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 08"><img src="assets/img/speedplane/pressure-iso.webp" alt="Static pressure contour on the speed plane, perspective view, from minus 1190 to 726 pascals" width="2000" height="987" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 08</b><span>Static pressure on the airframe (−1,190 to 726 Pa).</span></figcaption>
+        </figure>
+</div><div class="mx-figs mx-figs--2-auto"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 09"><img src="assets/img/speedplane/pressure-top.webp" alt="Static pressure contour on the upper surface, plan view" width="1490" height="1355" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 09</b><span>Upper-surface pressure, plan view.</span></figcaption>
+        </figure>
+<figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 10"><img src="assets/img/speedplane/pathlines-top.webp" alt="Plan view of pathlines coloured by velocity magnitude" width="2000" height="956" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 10</b><span>Pathlines, plan view, coloured by velocity (0–53.6 m/s).</span></figcaption>
+        </figure>
+</div><div class="mx-figs"><figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 11"><img src="assets/img/speedplane/pathlines-iso.webp" alt="Pathlines over the speed plane, perspective view" width="2000" height="1132" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 11</b><span>Pathlines leaving the wing, pod and tail.</span></figcaption>
+        </figure>
+<figure class="mx-figure">
+          <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 12"><img src="assets/img/speedplane/pathlines-underside.webp" alt="Pathlines on the lower wing surface with low-speed wakes behind two servo fairings" width="2000" height="1118" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+          <figcaption><b>FIG. 12</b><span>Lower surface: slow flow (blue) ahead of and behind the servo fairings.</span></figcaption>
+        </figure>
+</div>
+  </section>
+  <section class="mx-section" aria-labelledby="s6">
+    <div class="mx-eyebrow"><span class="mx-idx">06</span>Results</div>
+    <div class="mx-text"><h2 id="s6">Lift, drag and efficiency</h2><div><p>Lift is linear up to about 7° with C<sub>Lα</sub> = 4.84 /rad and a zero-lift angle of −0.65°. The slope drops sharply between 9° and 10°, which marks the start of stall. The highest lift in the sweep is C<sub>L</sub> = 0.87 at 12°.</p><p>Zero-lift drag is C<sub>D0</sub> = 0.0195. Maximum L/D is 15.2 at 6°. The wing produces 68% of the drag at α = 0°, and the tail surfaces another 17%. Hover over any chart to read exact values.</p></div></div>
+    <div class="mx-chart-grid">
+        <figure class="mx-chart" data-chart='{"x": "a", "y": "CL", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "CL", "xDigits": 0, "yDigits": 1, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[-4, -0.2722], [-3, -0.1831], [-2, -0.0939], [-1, -0.0045], [0, 0.0848], [1, 0.1741], [2, 0.2633], [3, 0.3523], [4, 0.4411], [5, 0.5295], [6, 0.6177], [7, 0.7054], [8, 0.7927], [9, 0.8795], [10, 0.9657]], "label": ""}}' data-source="sp-data" aria-label="Lift coefficient vs angle of attack">
+          <figcaption class="mx-chart__title">Lift coefficient vs angle of attack</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Solid: CFD. Dashed: AVL. CFD lift is linear to about 7° with C<sub>Lα</sub> = 4.84 /rad, then flattens sharply after 9°. AVL has no viscosity, so it cannot show stall.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "CD", "y": "CL", "xLabel": "Drag coefficient CD", "yLabel": "CL", "xDigits": 2, "yDigits": 1, "nearest": "xy", "pathByX": false, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[0.02419, -0.3], [0.02275, -0.25], [0.02156, -0.2], [0.02064, -0.15], [0.01998, -0.1], [0.01959, -0.05], [0.01946, -0.0], [0.01959, 0.05], [0.01998, 0.1], [0.02064, 0.15], [0.02156, 0.2], [0.02275, 0.25], [0.02419, 0.3], [0.0259, 0.35], [0.02788, 0.4], [0.03011, 0.45], [0.03261, 0.5], [0.03537, 0.55], [0.0384, 0.6], [0.04169, 0.65], [0.04524, 0.7], [0.04905, 0.75]], "label": ""}}' data-source="sp-data" aria-label="Drag polar">
+          <figcaption class="mx-chart__title">Drag polar</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Dashed: parabolic fit C<sub>D</sub> = 0.0195 + 0.0526·C<sub>L</sub>² over 0° to 4° (Oswald e = 0.73). Above C<sub>L</sub> ≈ 0.6 the drag rises faster than the parabola.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "a", "y": "LD", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "L/D", "xDigits": 0, "yDigits": 0, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "mark": {"x": 6, "text": "Max 15.2 at 6\u00b0"}}' data-source="sp-data" aria-label="Lift-to-drag ratio vs angle of attack">
+          <figcaption class="mx-chart__title">Lift-to-drag ratio vs angle of attack</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">L/D stays above 14 from 4° to 8°. By 12° the wing is stalling and L/D has halved to 7.7.</p>
+        </figure>
+        <figure class="mx-chart" data-chart='{"x": "a", "y": "Cm", "xLabel": "Angle of attack \u03b1 (\u00b0)", "yLabel": "Cm", "xDigits": 0, "yDigits": 2, "zero": true, "tip": [["a", "\u03b1", 0, "\u00b0"], ["CL", "C<sub>L</sub>", 3], ["CD", "C<sub>D</sub>", 4], ["LD", "L/D", 1], ["Cm", "C<sub>m</sub>", 3]], "fit": {"pts": [[-4, 0.0567], [-3, 0.0411], [-2, 0.025], [-1, 0.0085], [0, -0.0083], [1, -0.0255], [2, -0.043], [3, -0.0608], [4, -0.0789], [5, -0.0972], [6, -0.1158], [7, -0.1346], [8, -0.1536], [9, -0.1728], [10, -0.1921]], "label": ""}}' data-source="sp-data" aria-label="Pitching moment about the CG vs angle of attack">
+          <figcaption class="mx-chart__title">Pitching moment about the CG vs angle of attack</figcaption>
+          <div class="mx-chart__wrap"><div class="mx-chart__plot"></div><div class="mx-chart__tip" hidden></div></div>
+          <p class="mx-chart__cap">Solid: CFD. Dashed: AVL. The slope is negative throughout, so the aircraft is statically stable. C<sub>mα</sub> = −0.73 /rad in CFD and −1.01 /rad in AVL.</p>
+        </figure>
+</div><div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>Component</th><th>Drag at 0° (N)</th><th>Share of drag</th><th>C<sub>Lα</sub> share (/rad)</th><th>C<sub>mα</sub> share (/rad)</th></tr></thead><tbody><tr><td>Wing</td><td>1.214</td><td>68.0%</td><td>4.41</td><td>+0.232</td></tr>
+<tr><td>Tailplane</td><td>0.153</td><td>8.6%</td><td>0.27</td><td>-1.016</td></tr>
+<tr><td>Fin and socket</td><td>0.144</td><td>8.1%</td><td>0.00</td><td>-0.016</td></tr>
+<tr><td>Pod</td><td>0.091</td><td>5.1%</td><td>0.12</td><td>+0.048</td></tr>
+<tr><td>Nose cone</td><td>0.083</td><td>4.6%</td><td>0.02</td><td>+0.033</td></tr>
+<tr><td>Servo fairings</td><td>0.079</td><td>4.4%</td><td>0.03</td><td>-0.007</td></tr>
+<tr><td>Tail boom</td><td>0.020</td><td>1.1%</td><td>0.00</td><td>-0.002</td></tr>
+<tr><td>Total</td><td>1.784</td><td>100%</td><td>4.86</td><td>-0.728</td></tr></tbody></table></div><p class="mx-chart__cap" style="margin-top:12px;">Full aircraft. Lift share is based on the body-axis normal force. A negative C<sub>mα</sub> share is stabilising.</p>
+  </section>
+  <section class="mx-section" aria-labelledby="s7">
+    <div class="mx-eyebrow"><span class="mx-idx">07</span>AVL and CFD</div>
+    <div class="mx-text"><h2 id="s7">Comparison and longitudinal stability</h2><div><p>The two methods agree well on lift-curve slope: AVL is 5% higher. AVL also predicts more lift at zero angle, equivalent to about 0.4° of angle of attack. That is consistent with the boundary layer reducing the effect of the wing's small camber, which an inviscid method cannot capture.</p><p>Both methods show a stable aircraft, but CFD places the neutral point 6 mm further forward and reduces the static margin from 20% to 15% MAC. Part of the difference comes from the pod and nose cone, which are destabilising in CFD and absent from the AVL model. The tailplane provides nearly all of the stability.</p><p>In level flight at 35 m/s the aircraft needs C<sub>L</sub> = 0.086, which corresponds to α ≈ 0.4°. With the AVL elevator effectiveness, trim requires about 1° of up elevator.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>Quantity (fit over 0° to 4°)</th><th>AVL</th><th>CFD</th></tr></thead><tbody><tr><td>Lift-curve slope C<sub>Lα</sub> (/rad)</td><td>5.10</td><td>4.84</td></tr>
+<tr><td>Lift at zero angle C<sub>L0</sub></td><td>0.085</td><td>0.055</td></tr>
+<tr><td>Pitch stiffness C<sub>mα</sub> (/rad)</td><td>−1.01</td><td>−0.73</td></tr>
+<tr><td>Moment at zero angle C<sub>m0</sub></td><td>−0.008</td><td>−0.019</td></tr>
+<tr><td>Neutral point (mm behind root leading edge)</td><td>68.9</td><td>62.9</td></tr>
+<tr><td>Static margin (CG at 44 mm)</td><td>20% MAC</td><td>15% MAC</td></tr>
+</tbody></table></div>
+  </section>
+  <section class="mx-section" aria-labelledby="s8">
+    <div class="mx-eyebrow"><span class="mx-idx">08</span>Data</div>
+    <div class="mx-text"><h2 id="s8">CFD results table</h2><div><p>Coefficients use S = 0.1204 m², c = 125.6 mm and q = 750 Pa. C<sub>m</sub> is about the CG. Lift and drag are for the full aircraft at 35 m/s with no control deflection.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table"><thead><tr><th>AoA α (°)</th><th>C<sub>L</sub></th><th>C<sub>D</sub></th><th>L/D</th><th>C<sub>m</sub></th><th>Lift (N)</th><th>Drag (N)</th></tr></thead><tbody><tr><td>-4</td><td>-0.2745</td><td>0.02652</td><td>-10.35</td><td>0.0377</td><td>-24.8</td><td>2.40</td></tr>
+<tr><td>-2</td><td>-0.1123</td><td>0.02096</td><td>-5.36</td><td>0.0031</td><td>-10.1</td><td>1.89</td></tr>
+<tr><td>0</td><td>0.0548</td><td>0.01974</td><td>2.78</td><td>-0.0186</td><td>5.0</td><td>1.78</td></tr>
+<tr><td>2</td><td>0.2242</td><td>0.02198</td><td>10.20</td><td>-0.0440</td><td>20.3</td><td>1.99</td></tr>
+<tr><td>3</td><td>0.3087</td><td>0.02435</td><td>12.68</td><td>-0.0566</td><td>27.9</td><td>2.20</td></tr>
+<tr><td>4</td><td>0.3929</td><td>0.02769</td><td>14.19</td><td>-0.0694</td><td>35.5</td><td>2.50</td></tr>
+<tr><td>5</td><td>0.4760</td><td>0.03167</td><td>15.03</td><td>-0.0812</td><td>43.0</td><td>2.86</td></tr>
+<tr><td>6</td><td>0.5577</td><td>0.03668</td><td>15.20</td><td>-0.0934</td><td>50.4</td><td>3.31</td></tr>
+<tr><td>7</td><td>0.6379</td><td>0.04263</td><td>14.96</td><td>-0.1075</td><td>57.6</td><td>3.85</td></tr>
+<tr><td>8</td><td>0.7162</td><td>0.04960</td><td>14.44</td><td>-0.1241</td><td>64.7</td><td>4.48</td></tr>
+<tr><td>9</td><td>0.7908</td><td>0.05768</td><td>13.71</td><td>-0.1422</td><td>71.4</td><td>5.21</td></tr>
+<tr><td>10</td><td>0.8174</td><td>0.07135</td><td>11.46</td><td>-0.1748</td><td>73.8</td><td>6.45</td></tr>
+<tr><td>12</td><td>0.8678</td><td>0.11306</td><td>7.68</td><td>-0.2032</td><td>78.4</td><td>10.21</td></tr>
+</tbody></table></div>
+  </section>
+  <section class="mx-outcome" aria-label="Outcome">
+    <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
+    <div><p>A complete design and aerodynamic data set for a 1.0 m electric speed plane: a full CAD assembly, a set of AVL stability and control derivatives, and CFD lift, drag and moment curves through the start of stall. The aircraft is statically stable, with L/D of 15.2 and C<sub>D0</sub> of 0.0195.</p><span class="mx-fine">AVL · Ansys Fluent · 13 design points · α −4° to 12° · V = 35 m/s</span></div>
+  </section>
+
+  <a class="mx-next" href="Project-AeroFlux-III.dc.html">
+    <div class="mx-next__body">
+      <div><div class="mx-kicker" style="margin:0;">Next case study · AEROFLUX III</div><div class="mx-next__title">Avionics Thermal Qualification in a Controlled Bay</div></div>
+      <span class="mx-btn mx-btn--primary" style="align-self:flex-start;">View project <span class="mx-arrow">→</span></span>
+    </div>
+    <div class="mx-next__media mx-next__media--plate"><img src="assets/img/case/af3-contour-50kft.webp" alt="" loading="lazy"></div>
+  </a>
+</div>
+</main>
+  <footer class="mx-footer">
+    <div class="wrap">
+      <div class="mx-footer__grid">
+        <div>
+          <div class="mx-footer__brand">Mushabbar.Noor</div>
+          <p>Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+          <a href="Gallery.dc.html">Gallery</a>
+          <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mx-footer__bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('sp-data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $('t-a');
+  function at(a, key) {
+    for (var i = 1; i < data.length; i++) {
+      if (a <= data[i].a) {
+        var p = data[i - 1], q = data[i];
+        return p[key] + (q[key] - p[key]) * (a - p.a) / (q.a - p.a);
+      }
+    }
+    return data[data.length - 1][key];
+  }
+  function say(a, L) {
+    var n = (L / 7.8).toFixed(1);
+    if (L < 0) return 'Below the zero-lift angle (α₀ = −0.6°): the net aerodynamic lift is negative.';
+    if (a < 1) return 'High-speed cruise region: level flight at 35 m/s needs about 7.8 N of lift, at α ≈ 0.4°.';
+    if (a === 6) return 'Maximum aerodynamic efficiency within the sweep. Lift is about ' + n + ' times the design weight.';
+    if (a < 5) return 'L/D increases with angle of attack in this range. Lift is about ' + n + ' times the design weight.';
+    if (a <= 7) return 'Near maximum L/D. Lift is about ' + n + ' times the design weight.';
+    if (a <= 9) return 'Lift still rises while L/D falls. Lift is about ' + n + ' times the design weight.';
+    return 'The wing is stalling: lift flattens and drag rises quickly. Values here are indicative.';
+  }
+  function num(v, d) { return v.toFixed(d).replace('-', '\u2212'); }
+  function draw() {
+    var a = parseFloat(input.value), L = at(a, 'L'), D = at(a, 'Dr');
+    var deg = num(a, a % 1 ? 1 : 0) + '\u00b0', k = 2.2;
+    $('t-ao').textContent = deg;
+    input.setAttribute('aria-valuetext', deg);
+    $('t-wing').setAttribute('transform', 'translate(420 240) rotate(' + a + ') scale(1.35)');
+    var y = 240 - L * k, x = 395 + D * 5 * k;
+    $('t-lift').setAttribute('d', 'M395,240 V' + y);
+    $('t-drag').setAttribute('d', 'M395,240 H' + x);
+    $('t-l').textContent = num(L, 0) + ' N';
+    $('t-d').textContent = num(D, 1) + ' N';
+    $('t-r').textContent = num(L / D, 1);
+    $('t-say').textContent = say(a, L);
+    document.querySelectorAll('.mx-try__set button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseFloat(b.dataset.a) === a));
+    });
+  }
+  input.addEventListener('input', draw);
+  document.querySelectorAll('.mx-try__set button').forEach(function (b) {
+    b.addEventListener('click', function () { input.value = b.dataset.a; draw(); });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
