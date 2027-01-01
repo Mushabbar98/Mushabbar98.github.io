@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Root-Finding Methods: Bisection, Newton–Raphson and Secant — Mushabbar Husnain Noor</title>
+<meta name="description" content="Python implementations of the bisection, Newton–Raphson and secant methods, compared by iteration count, error and observed order of convergence, with an animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mhn.css">
+<script src="assets/case.js"></script>
+
+<link rel="canonical" href="https://mushabbar98.github.io/Project-Root-Finding.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushabbar.Noor">
+<meta property="og:title" content="Root-Finding Methods: Bisection, Newton–Raphson and Secant — Mushabbar Husnain Noor">
+<meta property="og:description" content="Python implementations of the bisection, Newton–Raphson and secant methods, compared by iteration count, error and observed order of convergence, with an animation.">
+<meta property="og:url" content="https://mushabbar98.github.io/Project-Root-Finding.dc.html">
+<meta property="og:image" content="https://mushabbar98.github.io/assets/img/rootfinding/share-rootfinding.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Root-Finding Methods: Bisection, Newton–Raphson and Secant", "description": "Python implementations of the bisection, Newton–Raphson and secant methods, compared by iteration count, error and observed order of convergence, with an animation.", "url": "https://mushabbar98.github.io/Project-Root-Finding.dc.html", "author": {"@type": "Person", "@id": "https://mushabbar98.github.io/#person", "name": "Mushabbar Husnain Noor", "url": "https://mushabbar98.github.io/Home.dc.html"}, "image": "https://mushabbar98.github.io/assets/img/rootfinding/convergence.webp"}]}</script>
+<style>.eqn{margin:0 0 48px;padding:24px;border:1px solid var(--line-100);background:var(--bg-100);font-family:var(--font-mono);font-size:clamp(13px,1.6vw,17px);line-height:2.1;color:var(--ink);overflow-x:auto}.eqn span{display:block;font-size:12px;line-height:1.6;color:var(--ink-faint)}.eqn span+*{margin-bottom:12px}.eqn div{white-space:nowrap}.mx-table.t4 th,.mx-table.t4 td{white-space:normal}.ht-video{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#07090b;border:1px solid var(--line-100)}.ht-mid{max-width:900px}@media(max-width:600px){.mx-table.t4 th,.mx-table.t4 td{padding:10px 6px;font-size:11px;letter-spacing:0}.mx-table.t4.num td{white-space:nowrap}}</style>
+</head>
+<body>
+
+
+  <header class="mx-nav">
+    <div class="wrap">
+      <a href="Home.dc.html" class="mx-nav__brand">Mushabbar.Noor</a>
+      <nav class="mx-nav__links" aria-label="Main">
+        <a href="Home.dc.html">Home</a>
+        <a href="About.dc.html">About</a>
+        <a href="Research.dc.html">Research</a>
+        <a href="Projects.dc.html" aria-current="page">Projects</a>
+        <a href="Gallery.dc.html">Gallery</a>
+        <a href="Consultancy.dc.html">Consultancy</a>
+        <a href="Insights.dc.html">Insights</a>
+      </nav>
+      <div class="mx-nav__right">
+        <a href="Contact.dc.html" class="mx-btn mx-btn--primary mx-btn--sm">Start a project</a>
+        <button class="mx-btn mx-btn--sm mx-nav__toggle" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+<main>
+<div class="wrap">
+  <div class="mx-crumb"><a href="Home.dc.html">Home</a> / <a href="Projects.dc.html">Projects</a> / <a href="Projects.dc.html#computational-mechanics">Computational mechanics</a> / Root-finding methods</div>
+  <section class="mx-case-hero">
+    <div>
+      <div class="mx-kicker">Computational mechanics · Numerical methods</div>
+      <h1>Root-Finding Methods: Bisection, <span style="white-space:nowrap">Newton–Raphson</span> and Secant</h1>
+    </div>
+    <div>
+      <p class="mx-lede">Implementation and comparative assessment of three iterative solvers for nonlinear equations, with convergence rate and accuracy quantified against an analytical root.</p>
+      <div class="mx-tags"><span class="mx-tag">Python</span><span class="mx-tag">Nonlinear equations</span><span class="mx-tag">Convergence</span><span class="mx-tag">Animation</span></div>
+    </div>
+  </section>
+  <div class="mx-figs mx-figs--2-auto">
+    <figure class="mx-figure"><video class="ht-video" id="htv" src="assets/video/root-finding.mp4" poster="assets/img/rootfinding/poster.webp" muted loop playsinline controls preload="metadata" aria-label="Animation of the bisection, Newton-Raphson and secant methods converging on the square root of 3, above a plot of absolute error against iteration"></video><figcaption><b>VIDEO</b><span>Iteration sequence of each method for f(x) = x² − 3. Upper: geometric construction, with axes rescaled about the root (open circle). Lower: absolute error history.</span></figcaption></figure>
+    <figure class="mx-figure">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 01"><img src="assets/img/rootfinding/convergence.webp" alt="Absolute error against iteration: bisection falls slowly over 19 iterations, secant reaches 3.4e-12 in 7, and Newton-Raphson reaches 2.4e-9 in 4" width="1600" height="1200" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 01</b><span>Convergence history on a logarithmic scale. The fifth Newton–Raphson iterate is exact to double precision and is therefore not shown.</span></figcaption>
+    </figure>
+  </div>
+  <section class="mx-brief" aria-labelledby="brief-h"><h2 id="brief-h">Summary</h2><div class="mx-brief__grid"><div><h3>Problem</h3><p>Most nonlinear equations in engineering analysis have no closed-form solution. The selected iterative method governs computational cost and robustness of convergence.</p></div><div><h3>Method</h3><p>Bisection, Newton–Raphson and secant solvers were implemented in Python with a common stopping tolerance and assessed against the analytical root, √3.</p></div><div><h3>Key findings</h3><p>Convergence was achieved in 5 iterations with Newton–Raphson, 7 with the secant method and 19 with bisection. Observed convergence is consistent with the theoretical order of each method.</p></div></div></section>
+  <div class="mx-spec"><div class="mx-spec__cell"><div class="mx-spec__k">Test equation</div><div class="mx-spec__v">x² − 3 = 0, root √3 ≈ 1.7320508</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Starting values</div><div class="mx-spec__v">Bisection [1, 2] · Newton 1 · Secant 0, 1</div></div><div class="mx-spec__cell"><div class="mx-spec__k">Stopping criterion</div><div class="mx-spec__v">Half the interval or step below 10<sup>−6</sup></div></div><div class="mx-spec__cell"><div class="mx-spec__k">Tools</div><div class="mx-spec__v">Python</div></div></div>
+  <div class="mx-metrics"><div class="mx-metric"><div class="mx-metric__v"><em>5</em></div><div class="mx-metric__l">iterations, Newton–Raphson</div></div><div class="mx-metric"><div class="mx-metric__v">7</div><div class="mx-metric__l">iterations, secant</div></div><div class="mx-metric"><div class="mx-metric__v">19</div><div class="mx-metric__l">iterations, bisection</div></div><div class="mx-metric"><div class="mx-metric__v">9 × 10<sup style="font-size:.55em">−8</sup></div><div class="mx-metric__l">largest final error of the three methods</div></div></div>
+
+  <section class="mx-section" aria-labelledby="s1">
+    <div class="mx-eyebrow"><span class="mx-idx">01</span>Method</div>
+    <div class="mx-text"><h2 id="s1">Formulation of the three methods</h2><div><p>Bisection requires a continuous function and an interval over which it changes sign. An incremental search with unit step identifies the initial bracket [1, 2], which is halved at each iteration.</p><p>Newton–Raphson linearises the function about the current iterate and requires the analytical derivative. The secant method replaces this derivative with a finite-difference approximation based on the two most recent iterates.</p></div></div>
+    <div class="eqn"><span>Test equation, with exact root x = √3</span><div>f(x) = x² − 3 = 0</div><span>Bisection: retain the half-interval in which f changes sign</span><div>c = (a + b) / 2</div><span>Newton–Raphson: tangent at the current estimate</span><div>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f′(x<sub>n</sub>)</div><span>Secant: line through the two latest estimates</span><div>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) (x<sub>n</sub> − x<sub>n−1</sub>) / (f(x<sub>n</sub>) − f(x<sub>n−1</sub>))</div></div>
+    <figure class="mx-figure">
+      <div class="mx-figure__frame" tabindex="0" role="button" aria-label="Enlarge figure 02"><img src="assets/img/rootfinding/constructions.webp" alt="Geometric construction of each method: shrinking brackets for bisection, tangents for Newton-Raphson and chords for the secant method" width="2000" height="800" loading="lazy"><span class="mx-figure__zoom">Enlarge ⤢</span></div>
+      <figcaption><b>FIG. 02</b><span>Geometric construction of the initial iterations. The open circle denotes the analytical root.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s2">
+    <div class="mx-eyebrow"><span class="mx-idx">02</span>Results</div>
+    <div class="mx-text"><h2 id="s2">Error reduction per iteration</h2><div><p>All three solvers converge to √3. The final absolute error is 8.8 × 10<sup>−8</sup> for bisection, evaluated at the midpoint of the final interval, and 3.4 × 10<sup>−12</sup> for the secant method. The Newton–Raphson solution is exact to double precision.</p><p>The first secant iteration overshoots to x = 3, as the slope of the initial chord (1.0) is well below the gradient at the root (3.46). Superlinear convergence follows. The bisection error is non-monotonic because the midpoint position relative to the root varies between iterations; the error bound, however, halves at every step.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table t4 num"><thead><tr><th>Iteration</th><th>Bisection</th><th>Newton–Raphson</th><th>Secant</th></tr></thead><tbody><tr><td>1</td><td>0.232</td><td>0.268</td><td>1.268</td></tr><tr><td>2</td><td>0.018</td><td>0.018</td><td>0.232</td></tr><tr><td>3</td><td>0.107</td><td>9.2 × 10<sup>−5</sup></td><td>0.065</td></tr><tr><td>4</td><td>0.045</td><td>2.4 × 10<sup>−9</sup></td><td>4.8 × 10<sup>−3</sup></td></tr><tr><td>5</td><td>0.013</td><td>0</td><td>9.2 × 10<sup>−5</sup></td></tr><tr><td>6</td><td>2.3 × 10<sup>−3</sup></td><td>–</td><td>1.3 × 10<sup>−7</sup></td></tr><tr><td>7</td><td>5.5 × 10<sup>−3</sup></td><td>–</td><td>3.4 × 10<sup>−12</sup></td></tr><tr><td>19</td><td>8.7 × 10<sup>−7</sup></td><td>–</td><td>–</td></tr></tbody></table></div>
+    <p style="margin-top:12px;font-size:14px;color:var(--ink-faint)">Absolute error of each iterate. The Newton–Raphson error at iteration 5 is zero to double precision. Bisection iterations 8 to 18 are omitted.</p>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s3">
+    <div class="mx-eyebrow"><span class="mx-idx">03</span>Verification</div>
+    <div class="mx-text"><h2 id="s3">Observed order of convergence</h2><div><p>For bisection, the interval after n iterations is 2<sup>−n</sup>. The stopping criterion is therefore first satisfied at n = 19, in agreement with the computed result.</p><p>Near a simple root, the Newton–Raphson and secant errors approach the asymptotic relations below, with the error constant C = |f″ / 2f′| = 1 / (2√3) = 0.2887. Both implementations reproduce this constant to within 0.1%.</p></div></div>
+    <div class="mx-table-wrap"><table class="mx-table t4"><thead><tr><th>Method</th><th>Theoretical error relation</th><th>Order</th><th>Measured constant</th></tr></thead><tbody><tr><td>Bisection</td><td>Interval halves each iteration</td><td>1</td><td>0.5</td></tr><tr><td>Secant</td><td>e<sub>n+1</sub> ≈ C e<sub>n</sub> e<sub>n−1</sub></td><td>1.618</td><td>0.2887</td></tr><tr><td>Newton–Raphson</td><td>e<sub>n+1</sub> ≈ C e<sub>n</sub>²</td><td>2</td><td>0.2887</td></tr></tbody></table></div>
+  </section>
+
+  <section class="mx-section" aria-labelledby="s4">
+    <div class="mx-eyebrow"><span class="mx-idx">04</span>Limitations</div>
+    <div class="mx-text"><h2 id="s4">Scope and selection of method</h2><div><p>The iteration counts correspond to a single smooth function and differing initial values, and do not constitute a general ranking. With initial values of 1 and 2, the secant method also converges in 5 iterations. It requires one new function evaluation per iteration, whereas Newton–Raphson requires evaluation of both the function and its derivative.</p><p>Of the three methods, only bisection guarantees convergence for a continuous function with a valid bracket. Newton–Raphson is undefined at x = 0, where the derivative vanishes, and requires 12 iterations from an initial value of 0.01. Hybrid schemes such as Brent’s method address this by combining bracketing with faster-converging steps.</p></div></div>
+    
+  </section>
+
+  <section class="mx-outcome" aria-label="Outcome">
+    <div class="mx-eyebrow" style="margin:0;"><span class="mx-idx">→</span>Outcome</div>
+    <div><p>Three root-finding solvers verified against an analytical solution, with convergence behaviour consistent with theory. The methods are applicable to nonlinear equations in structural mechanics, heat transfer and gas dynamics.</p></div>
+  </section>
+  <a class="mx-next" href="Project-BWB-UAV.dc.html">
+    <div class="mx-next__body">
+      <div><div class="mx-kicker" style="margin:0;">Next case study · UAV aerodynamics</div><div class="mx-next__title">Blended-Wing-Body UAV: Angle-of-Attack Sweep</div></div>
+      <span class="mx-btn mx-btn--primary" style="align-self:flex-start;">View project <span class="mx-arrow">→</span></span>
+    </div>
+    <div class="mx-next__media"><img src="assets/img/bwb/bwb-pathlines-iso.webp" alt="" loading="lazy"></div>
+  </a>
+</div>
+<script>{const v=document.getElementById('htv');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const p=v.play();if(p)p.catch(()=>{})}}</script>
+</main>
+  <footer class="mx-footer">
+    <div class="wrap">
+      <div class="mx-footer__grid">
+        <div>
+          <div class="mx-footer__brand">Mushabbar.Noor</div>
+          <p>Mushabbar Husnain Noor. Aerodynamics and multiphysics engineering: CFD, FSI, aerothermal and structural analysis for aerospace and industrial systems. Based in Rawalpindi, Pakistan.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="Research.dc.html">Research</a>
+          <a href="Projects.dc.html">Projects</a>
+          <a href="Gallery.dc.html">Gallery</a>
+          <a href="Insights.dc.html">Insights</a>
+        </div>
+        <div>
+          <h5>Work with me</h5>
+          <a href="Consultancy.dc.html">Consultancy</a>
+          <a href="Contact.dc.html">Start a project</a>
+          <a href="assets/docs/Mushabbar-Husnain-Noor-CV.pdf">Download CV</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="mailto:mushabbarhn@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/mushabbar-hn/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="mx-footer__bottom">
+        <span>&copy; 2026 Mushabbar Husnain Noor · Mushabbar.Noor</span>
+        <span>Rawalpindi, Pakistan · Available for remote &amp; on-site engagements</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
